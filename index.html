@@ -1,436 +1,1419 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-<link rel="icon" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#b7ff00" />
   <title>Яйца по полочкам</title>
+
   <style>
     :root {
-      --bg: #f7f7f2;
-      --card: #fff;
-      --ink: #252820;
-      --muted: #777b70;
-      --green: #3d704a;
-      --green-light: #e8f1e5;
-      --line: #e9e9e1;
-      --red: #a94035;
-      --shadow: 0 4px 18px #26321a0c;
+      --bg: #0d0f0d;
+      --panel: #151915;
+      --panel-2: #1d221c;
+      --border: #2b3428;
+      --text: #f4f7ed;
+      --muted: #9da997;
+      --green: #b7ff00;
+      --green-dark: #91d800;
+      --danger: #ff6262;
+      --orange: #ffbd52;
+      --blue: #6dc7ff;
+      --shadow: 0 16px 40px rgba(0, 0, 0, .28);
+      --radius: 22px;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 16px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(183, 255, 0, .12), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
     }
-    button, input, select, textarea { font: inherit; }
-    button { cursor: pointer; }
-    .wrap { max-width: 760px; margin: auto; padding: 20px 16px 100px; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-    h1 { margin: 0; font-size: 23px; letter-spacing: -.5px; }
-    h2 { font-size: 19px; margin: 0 0 14px; }
-    h3 { font-size: 16px; margin: 0 0 8px; }
-    .subtitle, .muted { color: var(--muted); font-size: 13px; }
-    .month { width: auto; max-width: 155px; padding: 9px 10px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .card, .panel {
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-      padding: 15px; box-shadow: var(--shadow);
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
     }
-    .metric-label { color: var(--muted); font-size: 13px; }
-    .metric-value { font-size: 23px; font-weight: 750; margin-top: 4px; }
-    .positive { color: var(--green); }
-    .negative { color: var(--red); }
-    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 22px 0 10px; }
-    .section-head h2 { margin: 0; }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 110px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: #101500;
+      border-radius: 17px;
+      font-size: 25px;
+      box-shadow: 0 0 28px rgba(183, 255, 0, .22);
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: -.5px;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .month-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 7px 10px;
+    }
+
+    .month-control label {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #101410;
+      color: var(--text);
+      border-radius: 13px;
+      padding: 12px 13px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(183, 255, 0, .1);
+    }
+
+    .month-control input {
+      width: 145px;
+      padding: 6px;
+      border: 0;
+      background: transparent;
+      color: var(--green);
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: appear .2s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(183, 255, 0, .18), transparent 58%),
+        var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 7vw, 44px);
+      line-height: 1;
+      letter-spacing: -1.7px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
     .btn {
-      border: 0; border-radius: 12px; background: var(--green); color: white;
-      padding: 11px 14px; font-weight: 650;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 13px;
+      font-weight: 800;
+      transition: .2s ease;
     }
-    .btn.secondary { background: var(--green-light); color: var(--green); }
-    .btn.light { background: #f1f1eb; color: var(--ink); }
-    .btn.danger { background: #f9e9e7; color: var(--red); }
-    .btn.small { padding: 7px 10px; font-size: 13px; border-radius: 9px; }
-    .row {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line);
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
     }
-    .row:last-child { border-bottom: 0; }
-    .row-title { font-weight: 650; }
-    .row-meta { color: var(--muted); font-size: 13px; margin-top: 3px; }
-    .row-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-    .tag { display: inline-block; padding: 3px 8px; border-radius: 99px; background: #f0f0ea; font-size: 12px; }
-    .tag.paid { background: var(--green-light); color: var(--green); }
-    .tag.debt { background: #fff0df; color: #8a5711; }
-    .empty { color: var(--muted); padding: 18px 0; text-align: center; }
-    .nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 5;
-      display: flex; justify-content: center; gap: 4px; padding: 8px 8px max(8px, env(safe-area-inset-bottom));
-      background: #ffffffed; border-top: 1px solid var(--line); backdrop-filter: blur(12px);
+
+    .btn-primary {
+      background: var(--green);
+      color: #0c1100;
     }
-    .nav button { flex: 1; max-width: 180px; border: 0; background: transparent; color: var(--muted); padding: 8px 3px; border-radius: 10px; font-size: 12px; }
-    .nav button.active { color: var(--green); background: var(--green-light); font-weight: 700; }
-    .nav span { display: block; font-size: 18px; line-height: 1.2; margin-bottom: 2px; }
-    input, select, textarea {
-      width: 100%; border: 1px solid #dcded5; border-radius: 10px;
-      background: white; padding: 11px 12px; color: var(--ink);
+
+    .btn-secondary {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
-    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
-    textarea { min-height: 76px; resize: vertical; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+
+    .btn-danger {
+      background: rgba(255, 98, 98, .13);
+      color: var(--danger);
+      border: 1px solid rgba(255, 98, 98, .2);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 17px;
+      min-height: 112px;
+    }
+
+    .stat-title {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: clamp(22px, 4vw, 31px);
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .stat-extra {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    .stat.green .stat-value {
+      color: var(--green);
+    }
+
+    .stat.orange .stat-value {
+      color: var(--orange);
+    }
+
+    .stat.red .stat-value {
+      color: var(--danger);
+    }
+
+    .stat.blue .stat-value {
+      color: var(--blue);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 19px;
+      margin-bottom: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .panel-head h3 {
+      font-size: 17px;
+      margin: 0;
+    }
+
+    .panel-head span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px;
+      background: var(--panel-2);
+      border-radius: 15px;
+    }
+
+    .item-main {
+      min-width: 0;
+    }
+
+    .item-title {
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .item-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .item-value {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 900;
+    }
+
+    .item-value small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .badge-paid {
+      color: var(--green);
+      background: rgba(183, 255, 0, .11);
+    }
+
+    .badge-debt {
+      color: var(--orange);
+      background: rgba(255, 189, 82, .12);
+    }
+
+    .badge-expense {
+      color: var(--danger);
+      background: rgba(255, 98, 98, .11);
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 28px 10px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .page-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0 18px;
+    }
+
+    .page-title h2 {
+      margin: 0;
+      font-size: 27px;
+      letter-spacing: -1px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 9px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filters input,
+    .filters select {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #101410;
+    }
+
+    .checkbox-row input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--green);
+    }
+
+    .checkbox-row span {
+      font-size: 13px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
     .modal {
-      position: fixed; inset: 0; z-index: 10; display: none; align-items: flex-end;
-      justify-content: center; background: #0006;
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(0, 0, 0, .67);
+      padding: 12px;
     }
-    .modal.open { display: flex; }
-    .sheet {
-      background: var(--bg); width: 100%; max-width: 600px; max-height: 92vh; overflow: auto;
-      border-radius: 20px 20px 0 0; padding: 18px 18px max(24px, env(safe-area-inset-bottom));
+
+    .modal.open {
+      display: flex;
     }
-    .sheet-head { display: flex; justify-content: space-between; align-items: center; }
-    .close { border: 0; background: #ecece5; border-radius: 50%; width: 36px; height: 36px; font-size: 20px; }
-    .form-buttons { display: flex; gap: 8px; margin-top: 18px; }
-    .form-buttons button { flex: 1; }
-    .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .file-input { display: none; }
+
+    .modal-card {
+      width: min(620px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #171c16;
+      border: 1px solid var(--border);
+      border-radius: 25px 25px 17px 17px;
+      padding: 20px;
+      box-shadow: 0 -10px 50px rgba(0, 0, 0, .4);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .close {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 20px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 10;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100% - 24px), 650px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      padding: 7px;
+      background: rgba(22, 27, 21, .94);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .4);
+    }
+
+    .nav-btn {
+      min-height: 49px;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .nav-btn span {
+      display: block;
+      font-size: 19px;
+      margin-bottom: 2px;
+    }
+
+    .nav-btn.active {
+      color: #0c1100;
+      background: var(--green);
+    }
+
     .toast {
-      position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%);
-      background: #252820; color: white; border-radius: 10px; padding: 10px 14px;
-      display: none; z-index: 20; max-width: 90%; text-align: center;
+      position: fixed;
+      z-index: 50;
+      left: 50%;
+      bottom: 91px;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--green);
+      color: #0c1100;
+      padding: 12px 17px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 900;
+      transition: .25s ease;
+      box-shadow: 0 10px 30px rgba(183, 255, 0, .2);
     }
-    @media (min-width: 600px) {
-      .grid { grid-template-columns: repeat(3, 1fr); }
-      .modal { align-items: center; }
-      .sheet { border-radius: 18px; }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .danger-text {
+      color: var(--danger);
+    }
+
+    .green-text {
+      color: var(--green);
+    }
+
+    @media (max-width: 800px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .app {
+        padding: 13px 12px 105px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .month-control {
+        width: 100%;
+      }
+
+      .month-control input {
+        width: 100%;
+      }
+
+      .hero {
+        padding: 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .page-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .page-title .btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>🥚 Яйца по полочкам</h1>
-        <div class="subtitle">Учёт продаж и расходов</div>
-      </div>
-      <input class="month" id="month" type="month" aria-label="Выбрать месяц">
-    </header>
-    <main id="view"></main>
-  </div>
 
-  <nav class="nav" aria-label="Разделы сайта">
-    <button class="active" data-tab="home"><span>📊</span>Обзор</button>
-    <button data-tab="sales"><span>🥚</span>Продажи</button>
-    <button data-tab="expenses"><span>🧾</span>Расходы</button>
-    <button data-tab="clients"><span>👥</span>Клиенты</button>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🥚</div>
+        <div>
+          <h1>Яйца по полочкам</h1>
+          <p>Простой учёт домашних продаж</p>
+        </div>
+      </div>
+
+      <div class="month-control">
+        <label for="monthPicker">Период</label>
+        <input id="monthPicker" type="month" />
+      </div>
+    </header>
+
+    <!-- Главная -->
+    <section class="page active" id="page-dashboard">
+      <div class="hero">
+        <h2>Продажи под контролем</h2>
+        <p>
+          Вносите заказы за несколько секунд. Сайт отдельно считает выручку,
+          полученные деньги, долги, расходы и чистую прибыль.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-open="saleModal">
+            + Добавить продажу
+          </button>
+          <button class="btn btn-secondary" data-open="expenseModal">
+            + Добавить расход
+          </button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat green">
+          <div class="stat-title">Выручка</div>
+          <div class="stat-value" id="revenueValue">0 ₽</div>
+          <div class="stat-extra" id="receivedValue">Получено: 0 ₽</div>
+        </div>
+
+        <div class="stat red">
+          <div class="stat-title">Расходы</div>
+          <div class="stat-value" id="expensesValue">0 ₽</div>
+          <div class="stat-extra">включая доставку</div>
+        </div>
+
+        <div class="stat blue">
+          <div class="stat-title">Прибыль</div>
+          <div class="stat-value" id="profitValue">0 ₽</div>
+          <div class="stat-extra">выручка − расходы</div>
+        </div>
+
+        <div class="stat orange">
+          <div class="stat-title">Долги</div>
+          <div class="stat-value" id="debtsValue">0 ₽</div>
+          <div class="stat-extra" id="debtsCount">0 неоплаченных заказов</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Последние продажи</h3>
+            <span id="salesMonthLabel"></span>
+          </div>
+          <div class="list" id="recentSales"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Коротко о месяце</h3>
+          </div>
+          <div class="list">
+            <div class="list-item">
+              <div class="item-main">
+                <div class="item-title">Продано</div>
+                <div class="item-subtitle">десятков яиц</div>
+              </div>
+              <div class="item-value green-text" id="soldValue">0</div>
+            </div>
+
+            <div class="list-item">
+              <div class="item-main">
+                <div class="item-title">Покупатели</div>
+                <div class="item-subtitle">за выбранный месяц</div>
+              </div>
+              <div class="item-value" id="customersValue">0</div>
+            </div>
+
+            <div class="list-item">
+              <div class="item-main">
+                <div class="item-title">Средний заказ</div>
+                <div class="item-subtitle">по всем продажам</div>
+              </div>
+              <div class="item-value" id="averageValue">0 ₽</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Продажи -->
+    <section class="page" id="page-sales">
+      <div class="page-title">
+        <h2>Продажи</h2>
+        <button class="btn btn-primary" data-open="saleModal">+ Продажа</button>
+      </div>
+
+      <div class="filters">
+        <input id="salesSearch" type="search" placeholder="Поиск по клиенту или комментарию" />
+        <select id="salesStatus">
+          <option value="all">Все заказы</option>
+          <option value="paid">Оплаченные</option>
+          <option value="debt">Ожидают оплаты</option>
+        </select>
+      </div>
+
+      <div class="panel">
+        <div class="list" id="salesList"></div>
+      </div>
+    </section>
+
+    <!-- Расходы -->
+    <section class="page" id="page-expenses">
+      <div class="page-title">
+        <h2>Расходы</h2>
+        <button class="btn btn-primary" data-open="expenseModal">+ Расход</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Расходы за месяц</h3>
+          <span id="expenseTotalLabel">0 ₽</span>
+        </div>
+        <div class="list" id="expensesList"></div>
+      </div>
+    </section>
+
+    <!-- Клиенты -->
+    <section class="page" id="page-clients">
+      <div class="page-title">
+        <h2>Клиенты</h2>
+        <button class="btn btn-primary" data-open="clientModal">+ Клиент</button>
+      </div>
+
+      <div class="panel">
+        <div class="list" id="clientsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Нижнее меню -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="dashboard">
+      <span>⌂</span>Главная
+    </button>
+    <button class="nav-btn" data-page="sales">
+      <span>☷</span>Продажи
+    </button>
+    <button class="nav-btn" data-page="expenses">
+      <span>↘️</span>Расходы
+    </button>
+    <button class="nav-btn" data-page="clients">
+      <span>♙</span>Клиенты
+    </button>
   </nav>
 
-  <div class="modal" id="modal">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h2 id="modalTitle">Добавить</h2>
-        <button class="close" type="button" id="closeModal" aria-label="Закрыть">×</button>
+  <!-- Модальное окно продажи -->
+  <div class="modal" id="saleModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Новая продажа</h3>
+        <button class="close" data-close="saleModal">×</button>
       </div>
-      <form id="modalForm"></form>
+
+      <form id="saleForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="saleClient">Клиент</label>
+            <input id="saleClient" type="text" placeholder="Например, Анна" />
+          </div>
+
+          <div class="field">
+            <label for="saleQuantity">Количество, десятков</label>
+            <input id="saleQuantity" type="number" min="1" step="1" placeholder="3" required />
+          </div>
+
+          <div class="field">
+            <label for="salePrice">Цена за десяток, ₽</label>
+            <input id="salePrice" type="number" min="0" step="1" placeholder="200" required />
+          </div>
+
+          <div class="field">
+            <label for="saleDate">Дата заказа</label>
+            <input id="saleDate" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="saleDelivery">Доставка, ₽</label>
+            <input id="saleDelivery" type="number" min="0" step="1" value="0" />
+          </div>
+
+          <div class="field full">
+            <label class="checkbox-row">
+              <input id="salePaid" type="checkbox" />
+              <span>Оплата получена</span>
+            </label>
+          </div>
+
+          <div class="field full">
+            <label for="saleComment">Комментарий</label>
+            <textarea id="saleComment" placeholder="Например, привезти после 18:00"></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close="saleModal">
+            Отмена
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Сохранить продажу
+          </button>
+        </div>
+      </form>
     </div>
   </div>
-  <div class="toast" id="toast"></div>
-  <input class="file-input" id="restoreFile" type="file" accept="application/json">
 
-<script>
-(() => {
-  const KEY = "eggsByShelfData_v1";
-  const today = new Date();
-  const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-    .toISOString().slice(0, 10);
-  const currentMonth = localDate.slice(0, 7);
-
-  let data;
-  try {
-    data = JSON.parse(localStorage.getItem(KEY)) || {};
-  } catch (_) { data = {}; }
-
-  data.sales = Array.isArray(data.sales) ? data.sales : [];
-  data.expenses = Array.isArray(data.expenses) ? data.expenses : [];
-  data.clients = Array.isArray(data.clients) ? data.clients : [];
-
-  const view = document.getElementById("view");
-  const monthInput = document.getElementById("month");
-  const modal = document.getElementById("modal");
-  const modalForm = document.getElementById("modalForm");
-  let activeTab = "home";
-  monthInput.value = currentMonth;
-
-  const save = () => localStorage.setItem(KEY, JSON.stringify(data));
-  const rub = n => new Intl.NumberFormat("ru-RU", {
-    style: "currency", currency: "RUB", maximumFractionDigits: 0
-  }).format(Number(n) || 0);
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const id = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
-  const selectedMonth = () => monthInput.value || currentMonth;
-  const monthSales = () => data.sales.filter(x => (x.date || "").slice(0, 7) === selectedMonth());
-  const monthExpenses = () => data.expenses.filter(x => (x.date || "").slice(0, 7) === selectedMonth());
-  const amount = s => Number(s.qty) * Number(s.price);
-  const clientKey = s => (s || "").trim().toLocaleLowerCase("ru");
-
-  function notify(text) {
-    const t = document.getElementById("toast");
-    t.textContent = text; t.style.display = "block";
-    setTimeout(() => t.style.display = "none", 2200);
-  }
-
-  function saleRow(s) {
-    return `<div class="row">
-      <div>
-        <div class="row-title">${esc(s.customer || "Без имени")} · ${esc(s.qty)} десят.</div>
-        <div class="row-meta">${esc(s.date)} · ${rub(amount(s))}${s.delivery ? " · " + esc(s.delivery) : ""}</div>
-        ${s.note ? `<div class="row-meta">${esc(s.note)}</div>` : ""}
-        <div style="margin-top:6px"><span class="tag ${s.paid ? "paid" : "debt"}">${s.paid ? "Оплачено" : "Ожидает оплаты"}</span></div>
+  <!-- Модальное окно расхода -->
+  <div class="modal" id="expenseModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Новый расход</h3>
+        <button class="close" data-close="expenseModal">×</button>
       </div>
-      <div class="row-actions">
-        ${!s.paid ? `<button class="btn small secondary" data-action="paid" data-id="${esc(s.id)}">Оплачено</button>` : ""}
-        <button class="btn small light" data-action="delete-sale" data-id="${esc(s.id)}">Удалить</button>
-      </div>
-    </div>`;
-  }
 
-  function expenseRow(e) {
-    return `<div class="row">
-      <div>
-        <div class="row-title">${esc(e.category)}</div>
-        <div class="row-meta">${esc(e.date)}${e.note ? " · " + esc(e.note) : ""}</div>
-      </div>
-      <div class="row-actions">
-        <strong>${rub(e.amount)}</strong>
-        <button class="btn small light" data-action="delete-expense" data-id="${esc(e.id)}">Удалить</button>
-      </div>
-    </div>`;
-  }
+      <form id="expenseForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="expenseCategory">Категория</label>
+            <select id="expenseCategory" required>
+              <option value="Корм">Корм</option>
+              <option value="Упаковка">Упаковка</option>
+              <option value="Доставка">Доставка</option>
+              <option value="Лекарства">Лекарства</option>
+              <option value="Прочее">Прочее</option>
+            </select>
+          </div>
 
-  function renderHome() {
-    const sales = monthSales(), expenses = monthExpenses();
-    const revenue = sales.reduce((n, s) => n + amount(s), 0);
-    const received = sales.filter(s => s.paid).reduce((n, s) => n + amount(s), 0);
-    const debt = revenue - received;
-    const costs = expenses.reduce((n, e) => n + Number(e.amount), 0);
-    const buyers = new Set(sales.map(s => clientKey(s.customer)).filter(Boolean)).size;
-    const dozens = sales.reduce((n, s) => n + Number(s.qty), 0);
-    const profit = revenue - costs;
+          <div class="field">
+            <label for="expenseAmount">Сумма, ₽</label>
+            <input id="expenseAmount" type="number" min="1" step="1" placeholder="1800" required />
+          </div>
 
-    view.innerHTML = `
-      <div class="grid">
-        <div class="card"><div class="metric-label">Выручка за месяц</div><div class="metric-value">${rub(revenue)}</div></div>
-        <div class="card"><div class="metric-label">Получено денег</div><div class="metric-value positive">${rub(received)}</div></div>
-        <div class="card"><div class="metric-label">Расходы</div><div class="metric-value">${rub(costs)}</div></div>
-        <div class="card"><div class="metric-label">Прибыль</div><div class="metric-value ${profit < 0 ? "negative" : "positive"}">${rub(profit)}</div></div>
-        <div class="card"><div class="metric-label">Долги покупателей</div><div class="metric-value ${debt ? "negative" : ""}">${rub(debt)}</div></div>
-        <div class="card"><div class="metric-label">Продано · покупателей</div><div class="metric-value">${dozens} десят.</div><div class="muted">${dozens * 10} яиц · ${buyers} покуп.</div></div>
-      </div>
-      <div class="section-head"><h2>Продажи за месяц</h2><button class="btn" data-action="add-sale">＋ Продажа</button></div>
-      <div class="panel">${sales.length ? sales.slice().reverse().map(saleRow).join("") : '<div class="empty">Продаж за этот месяц пока нет</div>'}</div>
-      <div class="section-head"><h2>Расходы за месяц</h2><button class="btn secondary" data-action="add-expense">＋ Расход</button></div>
-      <div class="panel">${expenses.length ? expenses.slice().reverse().map(expenseRow).join("") : '<div class="empty">Расходов за этот месяц пока нет</div>'}</div>
-      <div class="tools">
-        <button class="btn light" data-action="backup">Скачать резервную копию</button>
-        <button class="btn light" data-action="restore">Восстановить копию</button>
-      </div>
-      <p class="muted">Выручка учитывает все продажи, даже неоплаченные. «Получено денег» — только оплаченные заказы. Прибыль считается как выручка минус расходы.</p>`;
-  }
+          <div class="field full">
+            <label for="expenseDate">Дата</label>
+            <input id="expenseDate" type="date" required />
+          </div>
 
-  function renderSales() {
-    const sales = monthSales();
-    view.innerHTML = `
-      <div class="section-head"><h2>Продажи · ${esc(selectedMonth())}</h2><button class="btn" data-action="add-sale">＋ Продажа</button></div>
-      <div class="panel">${sales.length ? sales.slice().reverse().map(saleRow).join("") : '<div class="empty">Продаж за этот месяц пока нет</div>'}</div>`;
-  }
-
-  function renderExpenses() {
-    const expenses = monthExpenses();
-    const total = expenses.reduce((n, e) => n + Number(e.amount), 0);
-    view.innerHTML = `
-      <div class="section-head"><h2>Расходы · ${esc(selectedMonth())}</h2><button class="btn" data-action="add-expense">＋ Расход</button></div>
-      <div class="card" style="margin-bottom:10px"><div class="metric-label">Итого за месяц</div><div class="metric-value">${rub(total)}</div></div>
-      <div class="panel">${expenses.length ? expenses.slice().reverse().map(expenseRow).join("") : '<div class="empty">Расходов за этот месяц пока нет</div>'}</div>`;
-  }
-
-  function renderClients() {
-    const clients = data.clients.slice().sort((a, b) => a.name.localeCompare(b.name, "ru"));
-    const rows = clients.map(c => {
-      const related = data.sales.filter(s => clientKey(s.customer) === clientKey(c.name));
-      const total = related.reduce((n, s) => n + amount(s), 0);
-      const debt = related.filter(s => !s.paid).reduce((n, s) => n + amount(s), 0);
-      return `<div class="row">
-        <div>
-          <div class="row-title">${esc(c.name)}</div>
-          <div class="row-meta">${c.phone ? esc(c.phone) + " · " : ""}${related.length} заказ(ов) · всего ${rub(total)}</div>
-          ${c.note ? `<div class="row-meta">${esc(c.note)}</div>` : ""}
-          ${debt ? `<div class="row-meta negative">Долг: ${rub(debt)}</div>` : ""}
+          <div class="field full">
+            <label for="expenseComment">Комментарий</label>
+            <textarea id="expenseComment" placeholder="Например, мешок корма"></textarea>
+          </div>
         </div>
-        <button class="btn small light" data-action="delete-client" data-id="${esc(c.id)}">Удалить</button>
-      </div>`;
-    }).join("");
-    view.innerHTML = `
-      <div class="section-head"><h2>Клиенты</h2><button class="btn" data-action="add-client">＋ Клиент</button></div>
-      <div class="panel">${rows || '<div class="empty">Добавь клиента — его имя появится в подсказках при продаже</div>'}</div>
-      <p class="muted">История заказов сохраняется в разделе «Продажи». Удаление клиента не удаляет его прошлые продажи.</p>`;
-  }
 
-  function render() {
-    if (activeTab === "sales") renderSales();
-    else if (activeTab === "expenses") renderExpenses();
-    else if (activeTab === "clients") renderClients();
-    else renderHome();
-  }
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close="expenseModal">
+            Отмена
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Сохранить расход
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-  function openModal(title, html) {
-    document.getElementById("modalTitle").textContent = title;
-    modalForm.innerHTML = html;
-    modal.classList.add("open");
-  }
-  function closeModal() { modal.classList.remove("open"); }
-
-  function addSaleForm() {
-    const names = data.clients.map(c => `<option value="${esc(c.name)}"></option>`).join("");
-    openModal("Добавить продажу", `
-      <label>Клиент</label><input name="customer" list="clientNames" placeholder="Имя покупателя">
-      <datalist id="clientNames">${names}</datalist>
-      <div class="form-grid">
-        <div><label>Количество, десятков</label><input name="qty" type="number" min="0.1" step="0.1" required placeholder="Например, 3"></div>
-        <div><label>Цена за десяток, ₽</label><input name="price" type="number" min="0" step="1" required placeholder="Например, 200"></div>
+  <!-- Модальное окно клиента -->
+  <div class="modal" id="clientModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Новый клиент</h3>
+        <button class="close" data-close="clientModal">×</button>
       </div>
-      <label>Дата продажи</label><input name="date" type="date" value="${localDate}" required>
-      <label>Оплата</label><select name="paid"><option value="yes">Получена</option><option value="no">Ожидается</option></select>
-      <label>Доставка или комментарий к доставке</label><input name="delivery" placeholder="Например, самовывоз или привезти вечером">
-      <label>Комментарий</label><textarea name="note" placeholder="Любые заметки к заказу"></textarea>
-      <div class="form-buttons"><button class="btn" type="submit">Сохранить продажу</button><button class="btn light" type="button" data-action="close">Отмена</button></div>
-    `);
-    modalForm.dataset.type = "sale";
-  }
 
-  function addExpenseForm() {
-    openModal("Добавить расход", `
-      <label>Категория</label>
-      <select name="category">
-        <option>Корм</option><option>Упаковка</option><option>Доставка</option>
-        <option>Лекарства</option><option>Прочее</option>
-      </select>
-      <label>Сумма, ₽</label><input name="amount" type="number" min="0.01" step="0.01" required placeholder="Например, 850">
-      <label>Дата расхода</label><input name="date" type="date" value="${localDate}" required>
-      <label>Комментарий</label><input name="note" placeholder="Например, мешок корма">
-      <div class="form-buttons"><button class="btn" type="submit">Сохранить расход</button><button class="btn light" type="button" data-action="close">Отмена</button></div>
-    `);
-    modalForm.dataset.type = "expense";
-  }
+      <form id="clientForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="clientName">Имя клиента</label>
+            <input id="clientName" type="text" placeholder="Например, Марина" required />
+          </div>
 
-  function addClientForm() {
-    openModal("Добавить клиента", `
-      <label>Имя</label><input name="name" required placeholder="Например, Мария">
-      <label>Телефон</label><input name="phone" type="tel" placeholder="+7…">
-      <label>Заметка</label><textarea name="note" placeholder="Например, обычно берёт 2 десятка по пятницам"></textarea>
-      <div class="form-buttons"><button class="btn" type="submit">Сохранить клиента</button><button class="btn light" type="button" data-action="close">Отмена</button></div>
-    `);
-    modalForm.dataset.type = "client";
-  }
+          <div class="field">
+            <label for="clientPhone">Телефон</label>
+            <input id="clientPhone" type="tel" placeholder="+7..." />
+          </div>
 
-  document.addEventListener("click", e => {
-    const tab = e.target.closest("[data-tab]");
-    if (tab) {
-      activeTab = tab.dataset.tab;
-      document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b === tab));
-      render();
-      return;
-    }
-    const b = e.target.closest("[data-action]");
-    if (!b) return;
-    const action = b.dataset.action;
-    if (action === "add-sale") addSaleForm();
-    if (action === "add-expense") addExpenseForm();
-    if (action === "add-client") addClientForm();
-    if (action === "close") closeModal();
-    if (action === "paid") {
-      const s = data.sales.find(x => x.id === b.dataset.id);
-      if (s) { s.paid = true; save(); render(); notify("Оплата отмечена"); }
-    }
-    if (action === "delete-sale" && confirm("Удалить эту продажу?")) {
-      data.sales = data.sales.filter(x => x.id !== b.dataset.id); save(); render();
-    }
-    if (action === "delete-expense" && confirm("Удалить этот расход?")) {
-      data.expenses = data.expenses.filter(x => x.id !== b.dataset.id); save(); render();
-    }
-    if (action === "delete-client" && confirm("Удалить карточку клиента? Его продажи сохранятся.")) {
-      data.clients = data.clients.filter(x => x.id !== b.dataset.id); save(); render();
-    }
-    if (action === "backup") {
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "yaica-backup.json"; a.click();
-      URL.revokeObjectURL(a.href);
-    }
-    if (action === "restore") document.getElementById("restoreFile").click();
-  });
+          <div class="field">
+            <label for="clientNote">Заметка</label>
+            <input id="clientNote" type="text" placeholder="Берёт по пятницам" />
+          </div>
+        </div>
 
-  modalForm.addEventListener("submit", e => {
-    e.preventDefault();
-    const f = new FormData(modalForm);
-    if (modalForm.dataset.type === "sale") {
-      const customer = String(f.get("customer") || "").trim();
-      const sale = {
-        id: id(), customer, qty: Number(f.get("qty")), price: Number(f.get("price")),
-        date: f.get("date"), paid: f.get("paid") === "yes",
-        delivery: String(f.get("delivery") || "").trim(),
-        note: String(f.get("note") || "").trim()
-      };
-      data.sales.push(sale);
-      if (customer && !data.clients.some(c => clientKey(c.name) === clientKey(customer))) {
-        data.clients.push({ id: id(), name: customer, phone: "", note: "" });
-      }
-      notify("Продажа сохранена");
-    } else if (modalForm.dataset.type === "expense") {
-      data.expenses.push({
-        id: id(), category: f.get("category"), amount: Number(f.get("amount")),
-        date: f.get("date"), note: String(f.get("note") || "").trim()
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close="clientModal">
+            Отмена
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Сохранить клиента
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "eggs-by-shelves-v1";
+
+    const state = {
+      sales: [],
+      expenses: [],
+      clients: []
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+
+    function getToday() {
+      const date = new Date();
+      const offset = date.getTimezoneOffset();
+      return new Date(date.getTime() - offset * 60000)
+        .toISOString()
+        .slice(0, 10);
+    }
+
+    function getCurrentMonth() {
+      return getToday().slice(0, 7);
+    }
+
+    function money(value) {
+      return `${Math.round(Number(value) || 0).toLocaleString("ru-RU")} ₽`;
+    }
+
+    function monthName(month) {
+      if (!month) return "";
+      const [year, monthNumber] = month.split("-");
+      const date = new Date(Number(year), Number(monthNumber) - 1, 1);
+
+      return date.toLocaleDateString("ru-RU", {
+        month: "long",
+        year: "numeric"
       });
-      notify("Расход сохранён");
-    } else if (modalForm.dataset.type === "client") {
-      const name = String(f.get("name") || "").trim();
-      if (!data.clients.some(c => clientKey(c.name) === clientKey(name))) {
-        data.clients.push({
-          id: id(), name, phone: String(f.get("phone") || "").trim(),
-          note: String(f.get("note") || "").trim()
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+
+      if (!saved) return;
+
+      try {
+        const data = JSON.parse(saved);
+
+        state.sales = Array.isArray(data.sales) ? data.sales : [];
+        state.expenses = Array.isArray(data.expenses) ? data.expenses : [];
+        state.clients = Array.isArray(data.clients) ? data.clients : [];
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove("open");
+    }
+
+    function getSelectedMonth() {
+      return $("#monthPicker").value || getCurrentMonth();
+    }
+
+    function isInSelectedMonth(date) {
+      return String(date || "").slice(0, 7) === getSelectedMonth();
+    }
+
+    function getMonthSales() {
+      return state.sales.filter((sale) => isInSelectedMonth(sale.date));
+    }
+
+    function getMonthExpenses() {
+      return state.expenses.filter((expense) => isInSelectedMonth(expense.date));
+    }
+
+    function saleTotal(sale) {
+      return Number(sale.quantity) * Number(sale.price);
+    }
+
+    function renderDashboard() {
+      const sales = getMonthSales();
+      const expenses = getMonthExpenses();
+
+      const revenue = sales.reduce((sum, sale) => sum + saleTotal(sale), 0);
+      const received = sales
+        .filter((sale) => sale.paid)
+        .reduce((sum, sale) => sum + saleTotal(sale), 0);
+
+      const debts = sales
+        .filter((sale) => !sale.paid)
+        .reduce((sum, sale) => sum + saleTotal(sale), 0);
+
+      const regularExpenses = expenses.reduce(
+        (sum, expense) => sum + Number(expense.amount),
+        0
+      );
+
+      const deliveryExpenses = sales.reduce(
+        (sum, sale) => sum + Number(sale.delivery || 0),
+        0
+      );
+
+      const allExpenses = regularExpenses + deliveryExpenses;
+      const profit = revenue - allExpenses;
+      const sold = sales.reduce((sum, sale) => sum + Number(sale.quantity), 0);
+
+      const customerNames = sales
+        .map((sale) => sale.client.trim())
+        .filter(Boolean);
+
+      const customers = new Set(customerNames).size;
+      const average = sales.length ? revenue / sales.length : 0;
+
+      $("#revenueValue").textContent = money(revenue);
+      $("#receivedValue").textContent = `Получено: ${money(received)}`;
+      $("#expensesValue").textContent = money(allExpenses);
+      $("#profitValue").textContent = money(profit);
+      $("#debtsValue").textContent = money(debts);
+      $("#debtsCount").textContent =
+        `${sales.filter((sale) => !sale.paid).length} неоплаченных заказов`;
+
+      $("#soldValue").textContent = sold;
+      $("#customersValue").textContent = customers;
+      $("#averageValue").textContent = money(average);
+      $("#salesMonthLabel").textContent = monthName(getSelectedMonth());
+
+      const recent = [...sales]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 5);
+
+      $("#recentSales").innerHTML = recent.length
+        ? recent.map(saleTemplate).join("")
+        : emptyTemplate("Продаж за выбранный месяц пока нет.");
+    }
+
+    function saleTemplate(sale) {
+      const total = saleTotal(sale);
+      const status = sale.paid
+        ? `<span class="badge badge-paid">Оплачено</span>`
+        : `<span class="badge badge-debt">Долг</span>`;
+
+      return `
+        <div class="list-item">
+          <div class="item-main">
+            <div class="item-title">${escapeHtml(sale.client || "Без имени")}</div>
+            <div class="item-subtitle">
+              ${sale.quantity} дес. × ${money(sale.price)} · ${formatDate(sale.date)}
+            </div>
+            ${sale.comment ? `<div class="item-subtitle">${escapeHtml(sale.comment)}</div>` : ""}
+          </div>
+          <div class="item-value">
+            ${money(total)}
+            <small>${status}</small>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSales() {
+      const search = $("#salesSearch").value.trim().toLowerCase();
+      const status = $("#salesStatus").value;
+
+      let sales = getMonthSales().filter((sale) => {
+        const text = `${sale.client} ${sale.comment}`.toLowerCase();
+        const matchesSearch = !search || text.includes(search);
+        const matchesStatus =
+          status === "all" ||
+          (status === "paid" && sale.paid) ||
+          (status === "debt" && !sale.paid);
+
+        return matchesSearch && matchesStatus;
+      });
+
+      sales.sort((a, b) => b.date.localeCompare(a.date));
+
+      $("#salesList").innerHTML = sales.length
+        ? sales.map(saleTemplate).join("")
+        : emptyTemplate("Подходящих продаж нет.");
+    }
+
+    function renderExpenses() {
+      const expenses = getMonthExpenses()
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const deliveryTotal = getMonthSales()
+        .reduce((sum, sale) => sum + Number(sale.delivery || 0), 0);
+
+      const regularTotal = expenses
+        .reduce((sum, expense) => sum + Number(expense.amount), 0);
+
+      $("#expenseTotalLabel").textContent = money(regularTotal + deliveryTotal);
+
+      const deliveryItem = deliveryTotal
+        ? `
+          <div class="list-item">
+            <div class="item-main">
+              <div class="item-title">Доставка в заказах</div>
+              <div class="item-subtitle">Автоматически из продаж</div>
+            </div>
+            <div class="item-value danger-text">${money(deliveryTotal)}</div>
+          </div>
+        `
+        : "";
+
+      $("#expensesList").innerHTML =
+        deliveryItem +
+        (expenses.length
+          ? expenses.map(expenseTemplate).join("")
+          : (!deliveryItem ? emptyTemplate("Расходов за выбранный месяц нет.") : ""));
+    }
+
+    function expenseTemplate(expense) {
+      return `
+        <div class="list-item">
+          <div class="item-main">
+            <div class="item-title">${escapeHtml(expense.category)}</div>
+            <div class="item-subtitle">
+              ${formatDate(expense.date)}
+              ${expense.comment ? ` · ${escapeHtml(expense.comment)}` : ""}
+            </div>
+          </div>
+          <div class="item-value danger-text">−${money(expense.amount)}</div>
+        </div>
+      `;
+    }
+
+    function renderClients() {
+      const clients = [...state.clients].sort((a, b) =>
+        a.name.localeCompare(b.name, "ru")
+      );
+
+      $("#clientsList").innerHTML = clients.length
+        ? clients.map((client) => {
+            const clientSales = state.sales.filter(
+              (sale) => sale.client.trim().toLowerCase() === client.name.trim().toLowerCase()
+            );
+
+            const total = clientSales.reduce((sum, sale) => sum + saleTotal(sale), 0);
+
+            return `
+              <div class="list-item">
+                <div class="item-main">
+                  <div class="item-title">${escapeHtml(client.name)}</div>
+                  <div class="item-subtitle">
+                    ${client.phone ? escapeHtml(client.phone) + " · " : ""}
+                    ${client.note ? escapeHtml(client.note) : "Без заметки"}
+                  </div>
+                </div>
+                <div class="item-value">
+                  ${money(total)}
+                  <small>${clientSales.length} заказов</small>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : emptyTemplate("Добавьте клиентов, чтобы хранить историю заказов.");
+    }
+
+    function emptyTemplate(text) {
+      return `<div class="empty">${text}</div>`;
+    }
+
+    function formatDate(date) {
+      if (!date) return "";
+      return new Date(`${date}T12:00:00`).toLocaleDateString("ru-RU");
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderSales();
+      renderExpenses();
+      renderClients();
+    }
+
+    function resetSaleForm() {
+      $("#saleForm").reset();
+      $("#saleDate").value = getToday();
+      $("#saleDelivery").value = 0;
+    }
+
+    function resetExpenseForm() {
+      $("#expenseForm").reset();
+      $("#expenseDate").value = getToday();
+    }
+
+    function resetClientForm() {
+      $("#clientForm").reset();
+    }
+
+    document.addEventListener("click", (event) => {
+      const openButton = event.target.closest("[data-open]");
+      const closeButton = event.target.closest("[data-close]");
+      const pageButton = event.target.closest("[data-page]");
+
+      if (openButton) {
+        openModal(openButton.dataset.open);
+      }
+
+      if (closeButton) {
+        closeModal(closeButton.dataset.close);
+      }
+
+      if (pageButton) {
+        const page = pageButton.dataset.page;
+
+        document.querySelectorAll(".page").forEach((item) => {
+          item.classList.toggle("active", item.id === `page-${page}`);
         });
-      } else {
-        notify("Клиент с таким именем уже есть");
+
+        document.querySelectorAll(".nav-btn").forEach((item) => {
+          item.classList.toggle("active", item.dataset.page === page);
+        });
+
+        renderAll();
+      }
+
+      if (event.target.classList.contains("modal")) {
+        event.target.classList.remove("open");
+      }
+    });
+    $("#monthPicker").addEventListener("change", renderAll);
+    $("#salesSearch").addEventListener("input", renderSales);
+    $("#salesStatus").addEventListener("change", renderSales);
+
+    $("#saleForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const quantity = Number($("#saleQuantity").value);
+      const price = Number($("#salePrice").value);
+      const delivery = Number($("#saleDelivery").value || 0);
+      const date = $("#saleDate").value;
+
+      if (!date || quantity <= 0 || price < 0 || delivery < 0) {
+        showToast("Проверьте данные продажи");
         return;
       }
-      notify("Клиент сохранён");
-    }
-    save(); closeModal(); render();
-  });
 
-  document.getElementById("closeModal").addEventListener("click", closeModal);
-  modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-  monthInput.addEventListener("change", render);
+      const sale = {
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        client: $("#saleClient").value.trim(),
+        quantity,
+        price,
+        date,
+        paid: $("#salePaid").checked,
+        delivery,
+        comment: $("#saleComment").value.trim(),
+        createdAt: new Date().toISOString()
+      };
 
-  document.getElementById("restoreFile").addEventListener("change", async e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      const imported = JSON.parse(await file.text());
-      if (!Array.isArray(imported.sales) || !Array.isArray(imported.expenses) || !Array.isArray(imported.clients)) {
-        throw new Error("Неверный формат файла");
+      state.sales.push(sale);
+
+      if (
+        sale.client &&
+        !state.clients.some(
+          (client) => client.name.toLowerCase() === sale.client.toLowerCase()
+        )
+      ) {
+        state.clients.push({
+          id: String(Date.now()),
+          name: sale.client,
+          phone: "",
+          note: ""
+        });
       }
-      if (confirm("Заменить текущие данные данными из резервной копии?")) {
-        data = imported; save(); render(); notify("Данные восстановлены");
-      }
-    } catch (_) { alert("Не удалось прочитать резервную копию."); }
-    e.target.value = "";
-  });
 
-  render();
-})();
-</script>
+      saveState();
+      closeModal("saleModal");
+      resetSaleForm();
+      renderAll();
+      showToast("Продажа сохранена");
+    });
+
+    $("#expenseForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const amount = Number($("#expenseAmount").value);
+      const date = $("#expenseDate").value;
+
+      if (!date || amount <= 0) {
+        showToast("Укажите сумму расхода");
+        return;
+      }
+
+      state.expenses.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        category: $("#expenseCategory").value,
+        amount,
+        date,
+        comment: $("#expenseComment").value.trim(),
+        createdAt: new Date().toISOString()
+      });
+
+      saveState();
+      closeModal("expenseModal");
+      resetExpenseForm();
+      renderAll();
+      showToast("Расход сохранён");
+    });
+
+    $("#clientForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = $("#clientName").value.trim();
+
+      if (!name) {
+        showToast("Введите имя клиента");
+        return;
+      }
+
+      const exists = state.clients.some(
+        (client) => client.name.toLowerCase() === name.toLowerCase()
+      );
+
+      if (exists) {
+        showToast("Такой клиент уже есть");
+        return;
+      }
+
+      state.clients.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        name,
+        phone: $("#clientPhone").value.trim(),
+        note: $("#clientNote").value.trim()
+      });
+
+      saveState();
+      closeModal("clientModal");
+      resetClientForm();
+      renderAll();
+      showToast("Клиент сохранён");
+    });
+
+    loadState();
+
+    $("#monthPicker").value = getCurrentMonth();
+    $("#saleDate").value = getToday();
+    $("#expenseDate").value = getToday();
+
+    renderAll();
+  </script>
 </body>
 </html>
