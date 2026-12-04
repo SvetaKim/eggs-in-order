@@ -1,472 +1,2283 @@
-<!doctype html>
+
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#163c32">
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#10120f">
+
   <title>Яйца по полочкам</title>
+
   <style>
     :root {
-      --green: #163c32;
-      --green-2: #215446;
-      --lime: #d7f36a;
-      --cream: #f7f7f1;
-      --paper: #fff;
-      --ink: #19251f;
-      --muted: #7b877f;
-      --line: #e9ede7;
-      --red: #c24c3e;
-      --shadow: 0 12px 36px rgba(25, 50, 39, .08);
+      --bg: #10120f;
+      --panel: #1b1e19;
+      --panel-light: #242820;
+      --line: #353b30;
+      --text: #f7f9f2;
+      --muted: #a0aa98;
+      --accent: #c5ff00;
+      --accent-dark: #9bce00;
+      --danger: #ff8c80;
       --radius: 22px;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
     body {
       margin: 0;
-      color: var(--ink);
-      background: var(--cream);
-      font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
     }
-    button, input, select, textarea { font: inherit; }
-    button { cursor: pointer; }
-    .app { max-width: 680px; min-height: 100dvh; margin: 0 auto; padding-bottom: 100px; }
-    .top {
-      color: #fff;
-      background: var(--green);
-      padding: 22px 20px 26px;
-      border-radius: 0 0 28px 28px;
+
+    button, input, select, textarea {
+      font: inherit;
     }
-    .topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .brandmark {
-      width: 42px; height: 42px; display: grid; place-items: center;
-      border-radius: 15px; background: var(--lime); color: var(--green); font-size: 22px;
+
+    button {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
-    .brand-name { font-weight: 800; letter-spacing: -.4px; font-size: 17px; }
-    .brand-caption { color: #bfd0c7; font-size: 12px; margin-top: 1px; }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .app {
+      width: min(100%, 680px);
+      margin: auto;
+      padding-bottom: 110px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      background: var(--accent);
+      border-radius: 15px;
+      font-size: 23px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 850;
+      letter-spacing: -.03em;
+    }
+
+    .brand-subtitle {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
     .icon-button {
-      display: grid; place-items: center; border: 1px solid #456459;
-      color: #fff; background: transparent; border-radius: 13px;
-      width: 42px; height: 42px; font-size: 18px;
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 20px;
     }
-    .month-row { margin-top: 23px; display: flex; align-items: center; justify-content: space-between; }
-    .month-label { color: #bfd0c7; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
-    input[type="month"] {
-      border: 1px solid #456459; border-radius: 12px; padding: 9px 11px;
-      background: #214b3f; color: white; color-scheme: dark;
+
+    main {
+      padding: 0 16px;
     }
-    main { padding: 19px 16px 0; }
-    .hero-card {
-      background: var(--lime); padding: 20px; border-radius: var(--radius);
-      margin-top: -2px; box-shadow: var(--shadow);
+
+    .page-top {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 8px 0 20px;
     }
-    .hero-overline { color: #4a6335; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
-    .hero-value { margin: 5px 0 2px; font-size: 36px; line-height: 1.1; letter-spacing: -1.5px; font-weight: 850; }
-    .hero-sub { color: #526346; font-size: 13px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-top: 12px; }
+
+    .eyebrow {
+      margin-bottom: 5px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(29px, 8vw, 40px);
+      line-height: 1.05;
+      letter-spacing: -.06em;
+    }
+
+    h2 {
+      font-size: 19px;
+      letter-spacing: -.04em;
+    }
+
+    .subtitle {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .month {
+      width: 145px;
+      max-width: 43%;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--panel);
+      color: var(--text);
+      color-scheme: dark;
+      font-size: 12px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      border-radius: 26px;
+      background: var(--accent);
+      color: #141a0c;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -65px;
+      width: 170px;
+      height: 170px;
+      border: 1px solid rgba(20, 26, 12, .18);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 28px rgba(20, 26, 12, .04),
+        0 0 0 56px rgba(20, 26, 12, .04);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      position: relative;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .hero-value {
+      position: relative;
+      margin: 9px 0 5px;
+      font-size: clamp(34px, 10vw, 48px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.065em;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-note {
+      position: relative;
+      color: #4a590f;
+      font-size: 11px;
+    }
+    .hero-bottom {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(20, 26, 12, .2);
+    }
+
+    .hero-bottom small {
+      display: block;
+      color: #4a590f;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .hero-bottom strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
     .stat {
-      padding: 15px; border-radius: 18px; background: var(--paper);
-      box-shadow: 0 5px 18px rgba(25, 50, 39, .04); min-width: 0;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--panel);
     }
-    .stat-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; }
-    .stat-icon { width: 28px; height: 28px; display: grid; place-items: center; background: #f1f4eb; border-radius: 10px; }
-    .stat-value { font-weight: 800; font-size: 21px; letter-spacing: -.5px; margin-top: 9px; overflow-wrap: anywhere; }
-    .stat-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 24px 2px 12px; gap: 12px; }
-    h2 { font-size: 18px; margin: 0; letter-spacing: -.35px; }
-    .text-button { border: 0; background: transparent; color: var(--green-2); font-weight: 700; padding: 7px 0; }
-    .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .quick {
-      border: 0; border-radius: 17px; padding: 14px; text-align: left;
-      font-weight: 750; color: white; background: var(--green);
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
     }
-    .quick.secondary { background: #e9eee6; color: var(--green); }
-    .quick .plus { font-size: 20px; margin-right: 7px; vertical-align: -1px; }
-    .card { background: var(--paper); border-radius: 18px; padding: 15px; box-shadow: 0 5px 18px rgba(25, 50, 39, .04); }
-    .list { display: grid; gap: 9px; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .row-main { min-width: 0; }
-    .row-title { font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .row-meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
-    .row-right { text-align: right; flex: 0 0 auto; }
-    .amount { font-weight: 800; }
-    .badge { display: inline-block; padding: 4px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; }
-    .badge.paid { color: #27634c; background: #e5f4e8; }
-    .badge.debt { color: #9b5b1a; background: #fff0d9; }
-    .actions { display: flex; gap: 6px; margin-top: 10px; }
-    .small-button {
-      border: 1px solid var(--line); background: white; color: var(--green);
-      padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+
+    .stat-icon {
+      display: grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      border-radius: 10px;
+      background: #303b1d;
+      color: var(--accent);
+      font-size: 15px;
     }
-    .small-button.danger { color: var(--red); }
-    .empty { padding: 24px 14px; text-align: center; color: var(--muted); }
-    .empty-icon { font-size: 27px; margin-bottom: 6px; }
-    .page-title { font-size: 25px; font-weight: 850; letter-spacing: -.8px; margin: 4px 0 3px; }
-    .page-caption { color: var(--muted); margin-bottom: 18px; font-size: 13px; }
-    .primary {
-      border: 0; background: var(--green); color: white; font-weight: 750;
-      border-radius: 13px; padding: 12px 15px;
+
+    .stat-value {
+      margin-top: 8px;
+      font-size: 20px;
+      font-weight: 850;
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
     }
-    .primary.full { width: 100%; padding: 14px; }
-    .bottom-nav {
-      position: fixed; z-index: 5; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: min(680px, 100%); padding: 9px 9px calc(9px + env(safe-area-inset-bottom));
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-      background: rgba(255,255,255,.95); backdrop-filter: blur(15px);
+
+    .stat-note {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 25px 1px 12px;
+    }
+
+    .section-caption {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .text-button {
+      padding: 5px 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 12px 15px;
+      border: 0;
+      border-radius: 15px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: #141a0c;
+    }
+
+    .button-primary:active {
+      background: var(--accent-dark);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--line);
+      background: var(--panel-light);
+      color: var(--text);
+    }
+
+    .button-full {
+      width: 100%;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .card, .panel {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--panel);
+    }
+
+    .card-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: #303b1d;
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 850;
+    }
+
+    .card-content {
+      min-width: 0;
+    }
+
+    .card-title {
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .card-meta {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    .card-right {
+      flex: 0 0 auto;
+      max-width: 43%;
+      text-align: right;
+    }
+
+    .amount {
+      font-weight: 850;
+      overflow-wrap: anywhere;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .badge-paid {
+      background: #303d1a;
+      color: var(--accent);
+    }
+
+    .badge-waiting {
+      background: #493525;
+      color: #ffc08e;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 13px;
+      padding-top: 11px;
       border-top: 1px solid var(--line);
     }
-    .nav-item {
-      border: 0; background: transparent; color: #829087; padding: 7px 2px;
-      display: grid; justify-items: center; gap: 3px; font-size: 10px; font-weight: 700;
+
+    .small-button {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel-light);
+      color: var(--text);
+      font-size: 10px;
+      font-weight: 750;
     }
-    .nav-item span:first-child { font-size: 19px; line-height: 1; }
-    .nav-item.active { color: var(--green); }
-    .modal-root:empty { display: none; }
-    .modal-root { position: fixed; z-index: 10; inset: 0; display: flex; align-items: flex-end; justify-content: center; }
-    .scrim { position: absolute; inset: 0; background: rgba(13, 31, 24, .48); }
+
+    .small-button.danger {
+      color: var(--danger);
+    }
+
+    .empty {
+      padding: 28px 20px;
+      border: 1px dashed #46503d;
+      border-radius: 19px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .empty-icon {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    .week-row {
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      margin: 13px 0;
+      font-size: 11px;
+    }
+
+    .week-label {
+      color: var(--muted);
+    }
+
+    .bar-track {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #353b30;
+    }
+
+    .bar {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+    }
+
+    .week-value {
+      font-weight: 800;
+    }
+
+    .ranking-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ranking-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .ranking-value {
+      flex: 0 0 auto;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 5;
+      left: 50%;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      width: min(100%, 680px);
+      padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      border-top: 1px solid var(--line);
+      background: rgba(25, 28, 23, .96);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-button {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      padding: 4px;
+      border: 0;
+      background: none;
+      color: #899283;
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .nav-button.active {
+      color: var(--accent);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .modal-root:empty {
+      display: none;
+    }
+
+    .modal-root {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .72);
+    }
+
     .modal {
-      z-index: 1; width: min(100%, 560px); max-height: 92dvh; overflow: auto;
-      background: var(--cream); border-radius: 25px 25px 0 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
-      animation: rise .2s ease-out;
+      position: relative;
+      width: min(100%, 560px);
+      max-height: 92dvh;
+      overflow-y: auto;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      border: 1px solid var(--line);
+      border-radius: 25px 25px 0 0;
+      background: #1b1e19;
     }
-    @keyframes rise { from { transform: translateY(30px); opacity: .6; } to { transform: none; opacity: 1; } }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; }
-    .modal-head h2 { font-size: 20px; }
-    .close { border: 0; background: #e9eee6; width: 34px; height: 34px; border-radius: 11px; font-size: 20px; color: var(--green); }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { display: grid; gap: 6px; margin-bottom: 12px; }
-    .field.wide { grid-column: 1 / -1; }
-    .field label { font-size: 12px; color: #627168; font-weight: 700; }
-    .field input, .field select, .field textarea {
-      width: 100%; border: 1px solid #e2e8df; outline: none; border-radius: 12px;
-      padding: 12px; background: white; color: var(--ink);
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 17px;
     }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: #87a795; box-shadow: 0 0 0 3px #e7f0e9; }
-    .field textarea { min-height: 75px; resize: vertical; }
-    .checkline { display: flex; align-items: center; gap: 9px; padding: 3px 0 14px; font-size: 14px; }
-    .checkline input { accent-color: var(--green); width: 18px; height: 18px; }
+
+    .modal-header h2 {
+      font-size: 22px;
+    }
+
+    .close-button {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel-light);
+      color: white;
+      font-size: 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+      margin-bottom: 13px;
+    }
+
+    .field.wide {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid #444b3e;
+      border-radius: 12px;
+      background: #252a22;
+      color: white;
+      color-scheme: dark;
+    }
+
+    .field textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 3px 0 14px;
+      font-weight: 700;
+    }
+
+    .check-row input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--accent);
+    }
+
+    .help {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .form-error {
+      margin: 0 0 12px;
+      padding: 11px;
+      border: 1px solid #8a4741;
+      border-radius: 12px;
+      background: #3a2421;
+      color: #ffc0b8;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
     .toast {
-      position: fixed; z-index: 20; left: 50%; bottom: 92px; transform: translateX(-50%);
-      background: var(--green); color: white; padding: 11px 16px; border-radius: 13px;
-      box-shadow: var(--shadow); font-weight: 700; font-size: 13px;
+      position: fixed;
+      z-index: 20;
+      bottom: 90px;
+      left: 50%;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      padding: 12px 16px;
+      transform: translateX(-50%);
+      border-radius: 12px;
+      background: var(--accent);
+      color: #141a0c;
+      font-size: 12px;
+      font-weight: 850;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
     }
-    .backup-panel { display: grid; gap: 10px; margin-top: 12px; }
-    .muted { color: var(--muted); }
+
     @media (min-width: 600px) {
-      .top { border-radius: 0 0 32px 32px; padding: 25px 25px 28px; }
-      main { padding: 22px 24px 0; }
-      .modal-root { align-items: center; padding: 20px; }
-      .modal { border-radius: 24px; }
+      main {
+        padding: 0 24px;
+      }
+
+      .header {
+        padding-left: 26px;
+        padding-right: 26px;
+      }
+
+      .modal-root {
+        align-items: center;
+        padding: 20px;
+      }
+
+      .modal {
+        border-radius: 24px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="app">
-    <header class="top">
-      <div class="topline">
-        <div class="brand">
-          <div class="brandmark">🥚</div>
-          <div>
-            <div class="brand-name">Яйца по полочкам</div>
-            <div class="brand-caption">Ваше хозяйство — под контролем</div>
-          </div>
-        </div>
-        <button class="icon-button" data-action="backup" aria-label="Резервная копия">↗️</button>
-      </div>
-      <div class="month-row">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🥚</div>
+
         <div>
-          <div class="month-label">Отчёт за период</div>
-          <div style="font-size:12px;color:#d8e4dc;margin-top:3px">Выберите месяц</div>
+          <div class="brand-title">Яйца по полочкам</div>
+          <div class="brand-subtitle">Учёт без переписок</div>
         </div>
-        <input id="month-picker" type="month" aria-label="Выбрать месяц">
       </div>
+
+      <button
+        class="icon-button"
+        type="button"
+        data-action="backup"
+        aria-label="Резервная копия"
+        title="Резервная копия"
+      >↗️</button>
     </header>
+
     <main id="main"></main>
   </div>
-  <nav class="bottom-nav" aria-label="Разделы">
-    <button class="nav-item active" data-page="home"><span>⌂</span><span>Главная</span></button>
-    <button class="nav-item" data-page="sales"><span>🧺</span><span>Продажи</span></button>
-    <button class="nav-item" data-page="expenses"><span>↘️</span><span>Расходы</span></button>
-    <button class="nav-item" data-page="customers"><span>♙</span><span>Клиенты</span></button>
+
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <button class="nav-button active" type="button" data-page="home">
+      <span class="nav-icon">⌂</span>
+      <span>Обзор</span>
+    </button>
+
+    <button class="nav-button" type="button" data-page="sales">
+      <span class="nav-icon">▤</span>
+      <span>Продажи</span>
+    </button>
+
+    <button class="nav-button" type="button" data-page="expenses">
+      <span class="nav-icon">◒</span>
+      <span>Расходы</span>
+    </button>
+
+    <button class="nav-button" type="button" data-page="customers">
+      <span class="nav-icon">♙</span>
+      <span>Клиенты</span>
+    </button>
   </nav>
-  <div id="modal-root" class="modal-root"></div>
-  <div id="toast-root"></div>
 
-<script>
-(() => {
-  const KEY = "eggs-in-order-v1";
-  const today = () => {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  };
-  const currentMonth = today().slice(0, 7);
-  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-  const money = value => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(Number(value) || 0) + " ₽";
-  const fmtDate = value => value ? new Date(value + "T12:00:00").toLocaleDateString("ru-RU", { day:"numeric", month:"short" }) : "";
-  const monthName = value => {
-    if (!value) return "";
-    const [y,m] = value.split("-");
-    return new Date(Number(y), Number(m)-1, 1).toLocaleDateString("ru-RU", { month:"long", year:"numeric" });
-  };
-  const read = () => {
-    try {
-      const x = JSON.parse(localStorage.getItem(KEY));
-      return { sales: Array.isArray(x?.sales) ? x.sales : [], expenses: Array.isArray(x?.expenses) ? x.expenses : [], customers: Array.isArray(x?.customers) ? x.customers : [] };
-    } catch { return { sales: [], expenses: [], customers: [] }; }
-  };
-  let db = read();
-  let page = "home";
-  let month = currentMonth;
-  const main = document.getElementById("main");
-  const modalRoot = document.getElementById("modal-root");
-  document.getElementById("month-picker").value = month;
+  <div id="modal" class="modal-root"></div>
+  <div id="toast" aria-live="polite"></div>
 
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(db)); }
-    catch { toast("Не удалось сохранить данные в браузере"); }
-  }
-  function toast(text) {
-    const root = document.getElementById("toast-root");
-    root.innerHTML = `<div class="toast">${esc(text)}</div>`;
-    setTimeout(() => root.innerHTML = "", 2400);
-  }
-  function saleTotal(s) { return Number(s.qty || 0) * Number(s.price || 0) + Number(s.delivery || 0); }
-  function monthSales() { return db.sales.filter(s => (s.date || "").startsWith(month)); }
-  function monthExpenses() { return db.expenses.filter(e => (e.date || "").startsWith(month)); }
+  <script>
+    (function () {
+      "use strict";
 
-  function empty(icon, text) {
-    return `<div class="card empty"><div class="empty-icon">${icon}</div>${text}</div>`;
-  }
-  function saleCard(s, withActions = true) {
-    const total = saleTotal(s);
-    const customer = s.customerName || "Без клиента";
-    return `<div class="card">
-      <div class="row">
-        <div class="row-main">
-          <div class="row-title">${esc(customer)}</div>
-          <div class="row-meta">${fmtDate(s.date)} · ${esc(s.qty)} десят. × ${money(s.price)}${s.delivery ? ` · доставка ${money(s.delivery)}` : ""}</div>
-          ${s.note ? `<div class="row-meta">${esc(s.note)}</div>` : ""}
-        </div>
-        <div class="row-right">
-          <div class="amount">${money(total)}</div>
-          <span class="badge ${s.paid ? "paid" : "debt"}">${s.paid ? "Оплачено" : "Ожидает оплату"}</span>
-        </div>
-      </div>
-      ${withActions ? `<div class="actions">
-        ${!s.paid ? `<button class="small-button" data-action="paid" data-id="${esc(s.id)}">Отметить оплату</button>` : ""}
-        <button class="small-button" data-action="edit-sale" data-id="${esc(s.id)}">Изменить</button>
-        <button class="small-button danger" data-action="delete-sale" data-id="${esc(s.id)}">Удалить</button>
-      </div>` : ""}
-    </div>`;
-  }
-  function expenseCard(e) {
-    return `<div class="card"><div class="row">
-      <div class="row-main"><div class="row-title">${esc(e.category)}</div>
-      <div class="row-meta">${fmtDate(e.date)}${e.note ? " · " + esc(e.note) : ""}</div></div>
-      <div class="row-right"><div class="amount">${money(e.amount)}</div>
-      <div class="actions"><button class="small-button" data-action="edit-expense" data-id="${esc(e.id)}">Изменить</button>
-      <button class="small-button danger" data-action="delete-expense" data-id="${esc(e.id)}">Удалить</button></div></div>
-    </div></div>`;
-  }
-  function homePage() {
-    const sales = monthSales(), expenses = monthExpenses();
-    const revenue = sales.reduce((a,s) => a + saleTotal(s), 0);
-    const received = sales.filter(s => s.paid).reduce((a,s) => a + saleTotal(s), 0);
-    const debt = sales.filter(s => !s.paid).reduce((a,s) => a + saleTotal(s), 0);
-    const costs = expenses.reduce((a,e) => a + Number(e.amount || 0), 0);
-    const dozens = sales.reduce((a,s) => a + Number(s.qty || 0), 0);
-    const buyers = new Set(sales.filter(s => s.customerName).map(s => (s.customerName || "").trim().toLowerCase())).size;
-    const latest = [...sales].sort((a,b) => b.date.localeCompare(a.date)).slice(0, 4);
-    return `<section class="hero-card">
-      <div class="hero-overline">Прибыль · ${esc(monthName(month))}</div>
-      <div class="hero-value">${money(revenue - costs)}</div>
-      <div class="hero-sub">Выручка ${money(revenue)} − расходы ${money(costs)}</div>
-    </section>
-    <section class="stats-grid">
-      <div class="stat"><div class="stat-top"><span>Получено</span><span class="stat-icon">✓</span></div><div class="stat-value">${money(received)}</div><div class="stat-note">Деньги уже у вас</div></div>
-      <div class="stat"><div class="stat-top"><span>Долги</span><span class="stat-icon">◷</span></div><div class="stat-value">${money(debt)}</div><div class="stat-note">${sales.filter(s => !s.paid).length} неоплаченных заказов</div></div>
-      <div class="stat"><div class="stat-top"><span>Продано</span><span class="stat-icon">🥚</span></div><div class="stat-value">${new Intl.NumberFormat("ru-RU").format(dozens)} <span style="font-size:13px">десят.</span></div><div class="stat-note">За выбранный месяц</div></div>
-      <div class="stat"><div class="stat-top"><span>Клиенты</span><span class="stat-icon">♙</span></div><div class="stat-value">${buyers}</div><div class="stat-note">Покупали в этом месяце</div></div>
-    </section>
-    <div class="section-head"><h2>Быстрая запись</h2></div>
-    <div class="quick-actions">
-      <button class="quick" data-action="add-sale"><span class="plus">＋</span>Добавить продажу</button>
-      <button class="quick secondary" data-action="add-expense"><span class="plus">＋</span>Добавить расход</button>
-    </div>
-    <div class="section-head"><h2>Последние продажи</h2><button class="text-button" data-page="sales">Все продажи →</button></div>
-    <div class="list">${latest.length ? latest.map(s => saleCard(s, false)).join("") : empty("🧺", "Здесь появятся ваши первые продажи")}</div>`;
-  }
-  function salesPage() {
-    const sales = [...monthSales()].sort((a,b) => b.date.localeCompare(a.date));
-    const debt = sales.filter(s => !s.paid);
-    return `<div class="page-title">Продажи</div>
-      <div class="page-caption">${esc(monthName(month))} · ${sales.length} заказ(ов)${debt.length ? ` · долг ${money(debt.reduce((a,s)=>a+saleTotal(s),0))}` : ""}</div>
-      <button class="primary full" data-action="add-sale">＋ Добавить продажу</button>
-      <div class="section-head"><h2>Заказы за месяц</h2></div>
-      <div class="list">${sales.length ? sales.map(s => saleCard(s)).join("") : empty("🧺", "Продаж за этот месяц пока нет")}</div>`;
-  }
-  function expensesPage() {
-    const expenses = [...monthExpenses()].sort((a,b) => b.date.localeCompare(a.date));
-    const sum = expenses.reduce((a,e) => a + Number(e.amount || 0), 0);
-    return `<div class="page-title">Расходы</div>
-      <div class="page-caption">${esc(monthName(month))} · всего ${money(sum)}</div>
-      <button class="primary full" data-action="add-expense">＋ Записать расход</button>
-      <div class="section-head"><h2>Записи за месяц</h2></div>
-      <div class="list">${expenses.length ? expenses.map(expenseCard).join("") : empty("🌿", "Расходов за этот месяц пока нет")}</div>`;
-  }
-  function customersPage() {
-    const customers = [...db.customers].sort((a,b) => a.name.localeCompare(b.name, "ru"));
-    return `<div class="page-title">Клиенты</div>
-      <div class="page-caption">Контакты и история покупателей в одном месте</div>
-      <button class="primary full" data-action="add-customer">＋ Добавить клиента</button>
-      <div class="section-head"><h2>Мои покупатели · ${customers.length}</h2></div>
-      <div class="list">${customers.length ? customers.map(c => {
-        const orders = db.sales.filter(s => s.customerId === c.id);
-        const total = orders.reduce((a,s) => a + saleTotal(s), 0);
-        return `<div class="card">
-          <div class="row"><div class="row-main"><div class="row-title">${esc(c.name)}</div>
-            <div class="row-meta">${esc(c.phone || "Телефон не указан")} · ${orders.length} заказ(ов)</div>
-            ${c.note ? `<div class="row-meta">${esc(c.note)}</div>` : ""}
-          </div><div class="row-right"><div class="amount">${money(total)}</div><div class="row-meta">всего покупок</div></div></div>
-          <div class="actions"><button class="small-button" data-action="sale-for-customer" data-id="${esc(c.id)}">＋ Продажа</button>
-          <button class="small-button" data-action="edit-customer" data-id="${esc(c.id)}">Изменить</button>
-          <button class="small-button danger" data-action="delete-customer" data-id="${esc(c.id)}">Удалить</button></div>
-        </div>`;
-      }).join("") : empty("♙", "Добавьте клиента — его заказы будут собраны в одном месте")}</div>`;
-  }
-  function render() {
-    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.page === page));
-    main.innerHTML = page === "sales" ? salesPage() : page === "expenses" ? expensesPage() : page === "customers" ? customersPage() : homePage();
-  }
+      /*
+        Используем прежний ключ, чтобы попытаться прочитать данные
+        предыдущей версии сайта в том же браузере.
+      */
+      var STORAGE_KEY = "eggs-modern-accounting-v1";
 
-  function openModal(title, body) {
-    modalRoot.innerHTML = `<div class="scrim" data-action="close-modal"></div><section class="modal" role="dialog" aria-modal="true">
-      <div class="modal-head"><h2>${title}</h2><button class="close" data-action="close-modal" aria-label="Закрыть">×</button></div>${body}</section>`;
-  }
-  function saleForm(s = {}, customer = null) {
-    const isEdit = Boolean(s.id);
-    openModal(isEdit ? "Изменить продажу" : "Новая продажа", `<form id="data-form" data-type="sale">
-      <input type="hidden" name="id" value="${esc(s.id || "")}">
-      <input type="hidden" name="customerId" value="${esc(customer?.id || s.customerId || "")}">
-      <div class="form-grid">
-        <div class="field wide"><label>Клиент</label><input name="customerName" placeholder="Имя покупателя" value="${esc(customer?.name || s.customerName || "")}"></div>
-        <div class="field wide"><label>Телефон, если нужно</label><input name="phone" type="tel" placeholder="+7 ..." value="${esc(customer?.phone || "")}"></div>
-        <div class="field"><label>Количество, десятков</label><input name="qty" type="number" min="0.1" step="0.1" required placeholder="3" value="${esc(s.qty ?? "")}"></div>
-        <div class="field"><label>Цена за десяток, ₽</label><input name="price" type="number" min="0" step="0.01" required placeholder="200" value="${esc(s.price ?? "")}"></div>
-        <div class="field"><label>Доставка, ₽</label><input name="delivery" type="number" min="0" step="0.01" value="${esc(s.delivery ?? 0)}"></div>
-        <div class="field"><label>Дата</label><input name="date" type="date" required value="${esc(s.date || today())}"></div>
-        <div class="field wide"><label>Комментарий</label><textarea name="note" placeholder="Например, оставить у калитки">${esc(s.note || "")}</textarea></div>
-      </div>
-      <label class="checkline"><input name="paid" type="checkbox" ${s.paid ? "checked" : ""}> Оплата уже получена</label>
-      <button class="primary full" type="submit">${isEdit ? "Сохранить изменения" : "Сохранить продажу"}</button>
-    </form>`);
-  }
-  function expenseForm(e = {}) {
-    const categories = ["Корм", "Упаковка", "Доставка", "Лекарства", "Другое"];
-    openModal(e.id ? "Изменить расход" : "Новый расход", `<form id="data-form" data-type="expense">
-      <input type="hidden" name="id" value="${esc(e.id || "")}">
-      <div class="form-grid">
-        <div class="field"><label>Категория</label><select name="category">${categories.map(x => `<option ${e.category === x ? "selected" : ""}>${x}</option>`).join("")}</select></div>
-        <div class="field"><label>Сумма, ₽</label><input name="amount" type="number" min="0.01" step="0.01" required placeholder="500" value="${esc(e.amount ?? "")}"></div>
-        <div class="field wide"><label>Дата</label><input name="date" type="date" required value="${esc(e.date || today())}"></div>
-        <div class="field wide"><label>Комментарий</label><textarea name="note" placeholder="Подробности покупки">${esc(e.note || "")}</textarea></div>
-      </div>
-      <button class="primary full" type="submit">${e.id ? "Сохранить изменения" : "Сохранить расход"}</button>
-    </form>`);
-  }
-  function customerForm(c = {}) {
-    openModal(c.id ? "Изменить клиента" : "Новый клиент", `<form id="data-form" data-type="customer">
-      <input type="hidden" name="id" value="${esc(c.id || "")}">
-      <div class="field"><label>Имя</label><input name="name" required placeholder="Например, Анна" value="${esc(c.name || "")}"></div>
-      <div class="field"><label>Телефон</label><input name="phone" type="tel" placeholder="+7 ..." value="${esc(c.phone || "")}"></div>
-      <div class="field"><label>Заметка</label><textarea name="note" placeholder="Обычно берёт 2 десятка по пятницам">${esc(c.note || "")}</textarea></div>
-      <button class="primary full" type="submit">${c.id ? "Сохранить изменения" : "Добавить клиента"}</button>
-    </form>`);
-  }
+      var main = document.getElementById("main");
+      var modal = document.getElementById("modal");
+      var toast = document.getElementById("toast");
 
-  function exportData() {
-    const blob = new Blob([JSON.stringify({ ...db, exportedAt: new Date().toISOString() }, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = `яйца-по-полочкам-${today()}.json`; a.click();
-    URL.revokeObjectURL(a.href); toast("Резервная копия скачана");
-  }
-  function backupModal() {
-    openModal("Данные и резервная копия", `<p class="muted" style="margin-top:0">Записи хранятся в браузере на этом устройстве. Скачивайте копию, чтобы не потерять их.</p>
-      <div class="backup-panel">
-        <button class="primary full" data-action="export">Скачать резервную копию</button>
-        <button class="small-button" style="padding:12px" data-action="import">Восстановить из копии</button>
-        <input id="import-file" type="file" accept="application/json,.json" hidden>
-      </div>`);
-  }
+      var currentPage = "home";
+      var selectedMonth = today().slice(0, 7);
+      var toastTimer = null;
+      var loadError = "";
 
-  document.addEventListener("click", e => {
-    const pageButton = e.target.closest("[data-page]");
-    if (pageButton) { page = pageButton.dataset.page; render(); return; }
-    const button = e.target.closest("[data-action]");
-    if (!button) return;
-    const { action, id } = button.dataset;
-    if (action === "add-sale") saleForm();
-    if (action === "add-expense") expenseForm();
-    if (action === "add-customer") customerForm();
-    if (action === "edit-sale") { const s = db.sales.find(x => x.id === id); if (s) saleForm(s); }
-    if (action === "edit-expense") { const x = db.expenses.find(y => y.id === id); if (x) expenseForm(x); }
-    if (action === "edit-customer") { const x = db.customers.find(y => y.id === id); if (x) customerForm(x); }
-    if (action === "sale-for-customer") { const c = db.customers.find(x => x.id === id); if (c) saleForm({}, c); }
-    if (action === "paid") {
-      const s = db.sales.find(x => x.id === id);
-      if (s) { s.paid = true; save(); render(); toast("Оплата отмечена"); }
-    }
-    if (action === "delete-sale" && confirm("Удалить эту продажу?")) { db.sales = db.sales.filter(x => x.id !== id); save(); render(); }
-    if (action === "delete-expense" && confirm("Удалить этот расход?")) { db.expenses = db.expenses.filter(x => x.id !== id); save(); render(); }
-    if (action === "delete-customer" && confirm("Удалить клиента? Его продажи останутся в отчётах.")) { db.customers = db.customers.filter(x => x.id !== id); save(); render(); }
-    if (action === "backup") backupModal();
-    if (action === "export") exportData();
-    if (action === "import") document.getElementById("import-file").click();
-    if (action === "close-modal") modalRoot.innerHTML = "";
-  });
-
-  document.addEventListener("submit", e => {
-    if (e.target.id !== "data-form") return;
-    e.preventDefault();
-    const form = e.target, fd = new FormData(form), type = form.dataset.type, id = fd.get("id");
-    if (type === "sale") {
-      const name = String(fd.get("customerName") || "").trim();
-      const phone = String(fd.get("phone") || "").trim();
-      let customerId = String(fd.get("customerId") || "");
-      if (name) {
-        let c = db.customers.find(x => x.id === customerId) || db.customers.find(x => x.name.trim().toLowerCase() === name.toLowerCase());
-        if (!c) { c = { id: uid(), name, phone, note: "" }; db.customers.push(c); }
-        else { c.name = name; if (phone) c.phone = phone; }
-        customerId = c.id;
+      function emptyDB() {
+        return {
+          version: 1,
+          sales: [],
+          expenses: [],
+          customers: []
+        };
       }
-      const item = { id: id || uid(), customerId, customerName: name, qty: Number(fd.get("qty")), price: Number(fd.get("price")), delivery: Number(fd.get("delivery") || 0), date: fd.get("date"), paid: form.elements.paid.checked, note: String(fd.get("note") || "").trim() };
-      if (id) db.sales = db.sales.map(x => x.id === id ? item : x); else db.sales.push(item);
-      toast(id ? "Продажа обновлена" : "Продажа сохранена");
-    } else if (type === "expense") {
-      const item = { id: id || uid(), category: fd.get("category"), amount: Number(fd.get("amount")), date: fd.get("date"), note: String(fd.get("note") || "").trim() };
-      if (id) db.expenses = db.expenses.map(x => x.id === id ? item : x); else db.expenses.push(item);
-      toast(id ? "Расход обновлён" : "Расход сохранён");
-    } else if (type === "customer") {
-      const item = { id: id || uid(), name: String(fd.get("name")).trim(), phone: String(fd.get("phone") || "").trim(), note: String(fd.get("note") || "").trim() };
-      if (id) db.customers = db.customers.map(x => x.id === id ? item : x); else db.customers.push(item);
-      toast(id ? "Данные клиента обновлены" : "Клиент добавлен");
-    }
-    save(); modalRoot.innerHTML = ""; render();
-  });
 
-  document.getElementById("month-picker").addEventListener("change", e => { month = e.target.value || currentMonth; render(); });
-  document.addEventListener("change", async e => {
-    if (e.target.id !== "import-file" || !e.target.files[0]) return;
-    try {
-      const parsed = JSON.parse(await e.target.files[0].text());
-      if (!Array.isArray(parsed.sales) || !Array.isArray(parsed.expenses) || !Array.isArray(parsed.customers)) throw new Error();
-      if (!confirm("Заменить текущие данные данными из резервной копии?")) return;
-      db = { sales: parsed.sales, expenses: parsed.expenses, customers: parsed.customers };
-      save(); modalRoot.innerHTML = ""; render(); toast("Копия восстановлена");
-    } catch { toast("Не удалось прочитать файл копии"); }
-  });
-  render();
-})();
-</script>
+      function today() {
+        var date = new Date();
+        var year = date.getFullYear();
+        var month = String(date.getMonth() + 1).padStart(2, "0");
+        var day = String(date.getDate()).padStart(2, "0");
+
+        return year + "-" + month + "-" + day;
+      }
+
+      function makeId() {
+        return Date.now().toString(36) +
+          Math.random().toString(36).slice(2, 10);
+      }
+
+      function escapeHTML(value) {
+        return String(value == null ? "" : value).replace(
+          /[&<>"']/g,
+          function (character) {
+            var replacements = {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;"
+            };
+
+            return replacements[character];
+          }
+        );
+      }
+
+      function money(value) {
+        return new Intl.NumberFormat("ru-RU", {
+          style: "currency",
+          currency: "RUB",
+          maximumFractionDigits: 2
+        }).format(Number(value) || 0);
+      }
+
+      function numberText(value) {
+        return new Intl.NumberFormat("ru-RU", {
+          maximumFractionDigits: 2
+        }).format(Number(value) || 0);
+      }
+
+      function dateText(value) {
+        if (!value) return "";
+
+        var date = new Date(value + "T12:00:00");
+
+        if (isNaN(date.getTime())) return value;
+
+        return date.toLocaleDateString("ru-RU", {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function monthText(value) {
+        var date = new Date(value + "-01T12:00:00");
+
+        if (isNaN(date.getTime())) return value;
+
+        return date.toLocaleDateString("ru-RU", {
+          month: "long",
+          year: "numeric"
+        });
+      }
+
+      function roundMoney(value) {
+        return Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+      }
+
+      function saleTotal(sale) {
+        return roundMoney(
+          Number(sale.quantity) * Number(sale.price) +
+          Number(sale.delivery || 0)
+        );
+      }
+
+      function cloneDB(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function validDB(value) {
+        return Boolean(
+          value &&
+          Array.isArray(value.sales) &&
+          Array.isArray(value.expenses) &&
+          Array.isArray(value.customers) &&
+          value.sales.every(function (item) {
+            return item &&
+              typeof item.id === "string" &&
+              typeof item.date === "string" &&
+              Number.isFinite(Number(item.quantity)) &&
+              Number.isFinite(Number(item.price));
+          }) &&
+          value.expenses.every(function (item) {
+            return item &&
+              typeof item.id === "string" &&
+              typeof item.date === "string" &&
+              Number.isFinite(Number(item.amount));
+          }) &&
+          value.customers.every(function (item) {
+            return item &&
+              typeof item.id === "string" &&
+              typeof item.name === "string";
+          })
+        );
+      }
+
+      function loadDB() {
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+
+          if (!saved) return emptyDB();
+
+          var parsed = JSON.parse(saved);
+
+          if (!validDB(parsed)) {
+            loadError =
+              "Не удалось прочитать сохранённые данные. " +
+              "Восстановите резервную копию.";
+            return emptyDB();
+          }
+
+          return parsed;
+        } catch (error) {
+          loadError =
+            "Браузер не разрешает читать данные сайта. " +
+            "Попробуйте открыть файл в обычном браузере.";
+          return emptyDB();
+        }
+      }
+
+      var db = loadDB();
+
+      /*
+        Сначала записываем новую версию в localStorage.
+        Только после успешной записи обновляем данные на экране.
+      */
+      function commit(nextDB) {
+        try {
+          if (loadError) {
+            return {
+              ok: false,
+              message: loadError +
+                " Чтобы не перезаписать возможные старые записи, " +
+                "новое сохранение пока заблокировано."
+            };
+          }
+
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextDB));
+          db = nextDB;
+
+          return { ok: true };
+        } catch (error) {
+          return {
+            ok: false,
+            message:
+              "Не удалось сохранить данные. Браузер запретил " +
+              "хранение для этого файла или закончилось место. " +
+              "Откройте сайт в обычном браузере, не в предпросмотре, " +
+              "и проверьте настройки хранения."
+          };
+        }
+      }
+
+      function notify(message) {
+        clearTimeout(toastTimer);
+
+        toast.innerHTML =
+          '<div class="toast">' + escapeHTML(message) + "</div>";
+
+        toastTimer = setTimeout(function () {
+          toast.innerHTML = "";
+        }, 3000);
+      }
+
+      function showFormError(message) {
+        var box = document.getElementById("form-error");
+
+        if (box) {
+          box.textContent = message;
+          box.hidden = false;
+          box.scrollIntoView({ block: "nearest" });
+        } else {
+          alert(message);
+        }
+      }
+
+      function salesForMonth() {
+        return db.sales.filter(function (sale) {
+          return sale.date.slice(0, 7) === selectedMonth;
+        });
+      }
+
+      function expensesForMonth() {
+        return db.expenses.filter(function (expense) {
+          return expense.date.slice(0, 7) === selectedMonth;
+        });
+      }
+
+      function sortByDate(items) {
+        return items.slice().sort(function (a, b) {
+          return b.date.localeCompare(a.date);
+        });
+      }
+
+      function emptyState(icon, text) {
+        return (
+          '<div class="empty">' +
+            '<span class="empty-icon">' + icon + "</span>" +
+            escapeHTML(text) +
+          "</div>"
+        );
+      }
+
+      function pageHeading(eyebrow, title, caption, withMonth) {
+        var monthInput = withMonth
+          ? '<input class="month" id="month" type="month" ' +
+            'aria-label="Выбрать месяц" value="' +
+            escapeHTML(selectedMonth) + '">'
+          : "";
+
+        return (
+          '<div class="page-top">' +
+            "<div>" +
+              '<div class="eyebrow">' + escapeHTML(eyebrow) + "</div>" +
+              "<h1>" + escapeHTML(title) + "</h1>" +
+              '<div class="subtitle">' + escapeHTML(caption || "") + "</div>" +
+            "</div>" +
+            monthInput +
+          "</div>"
+        );
+      }
+
+      function saleCard(sale, actions) {
+        var name = sale.customerName || "Без клиента";
+        var initial = name.trim().charAt(0).toUpperCase() || "П";
+        var unit = sale.unit === "eggs" ? "шт." : "десят.";
+
+        var delivery = Number(sale.delivery) > 0
+          ? '<div class="card-meta">Доставка: ' +
+            money(sale.delivery) + "</div>"
+          : "";
+
+        var note = sale.note
+          ? '<div class="card-meta">' + escapeHTML(sale.note) + "</div>"
+          : "";
+
+        var paidDate = sale.paid && sale.paidDate
+          ? '<div class="card-meta">Оплачено: ' +
+            escapeHTML(dateText(sale.paidDate)) + "</div>"
+          : "";
+
+        var actionHTML = "";
+
+        if (actions) {
+          actionHTML =
+            '<div class="card-actions">' +
+              (!sale.paid
+                ? '<button class="small-button" type="button" ' +
+                  'data-action="pay" data-id="' + escapeHTML(sale.id) +
+                  '">✓ Получить оплату</button>'
+                : "") +
+              '<button class="small-button" type="button" ' +
+                'data-action="edit-sale" data-id="' +
+                escapeHTML(sale.id) + '">Изменить</button>' +
+              '<button class="small-button danger" type="button" ' +
+                'data-action="delete-sale" data-id="' +
+                escapeHTML(sale.id) + '">Удалить</button>' +
+            "</div>";
+        }
+
+        return (
+          '<article class="card">' +
+            '<div class="card-row">' +
+              '<div class="card-left">' +
+                '<div class="avatar">' + escapeHTML(initial) + "</div>" +
+                '<div class="card-content">' +
+                  '<div class="card-title">' + escapeHTML(name) + "</div>" +
+                  '<div class="card-meta">' +
+                    escapeHTML(dateText(sale.date)) + " · " +
+                    numberText(sale.quantity) + " " + unit + " × " +
+                    money(sale.price) +
+                  "</div>" +
+                  delivery + note + paidDate +
+                "</div>" +
+              "</div>" +
+              '<div class="card-right">' +
+                '<div class="amount">' + money(saleTotal(sale)) + "</div>" +
+                '<span class="badge ' +
+                  (sale.paid ? "badge-paid" : "badge-waiting") + '">' +
+                  (sale.paid ? "Оплачено" : "Ожидает оплаты") +
+                "</span>" +
+              "</div>" +
+            "</div>" +
+            actionHTML +
+          "</article>"
+        );
+      }
+
+      function expenseCard(expense) {
+        return (
+          '<article class="card">' +
+            '<div class="card-row">' +
+              '<div class="card-left">' +
+                '<div class="avatar">↘️</div>' +
+                '<div class="card-content">' +
+                  '<div class="card-title">' +
+                    escapeHTML(expense.category) +
+                  "</div>" +
+                  '<div class="card-meta">' +
+                    escapeHTML(dateText(expense.date)) +
+                    (expense.note ? " · " + escapeHTML(expense.note) : "") +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+              '<div class="card-right">' +
+                '<div class="amount">' + money(expense.amount) + "</div>" +
+              "</div>" +
+            "</div>" +
+            '<div class="card-actions">' +
+              '<button class="small-button" type="button" ' +
+                'data-action="edit-expense" data-id="' +
+                escapeHTML(expense.id) + '">Изменить</button>' +
+              '<button class="small-button danger" type="button" ' +
+                'data-action="delete-expense" data-id="' +
+                escapeHTML(expense.id) + '">Удалить</button>' +
+            "</div>" +
+          "</article>"
+        );
+      }
+
+      function customerCard(customer) {
+        var orders = db.sales.filter(function (sale) {
+          return sale.customerId === customer.id;
+        });
+
+        var debt = orders.reduce(function (sum, sale) {
+          return sum + (sale.paid ? 0 : saleTotal(sale));
+        }, 0);
+
+        return (
+          '<article class="card">' +
+            '<div class="card-row">' +
+              '<div class="card-left">' +
+                '<div class="avatar">' +
+                  escapeHTML(customer.name.charAt(0).toUpperCase()) +
+                "</div>" +
+                '<div class="card-content">' +
+                  '<div class="card-title">' +
+                    escapeHTML(customer.name) +
+                  "</div>" +
+                  '<div class="card-meta">' +
+                    escapeHTML(customer.phone || "Телефон не указан") +
+                    " · заказов: " + orders.length +
+                  "</div>" +
+                  (customer.note
+                    ? '<div class="card-meta">' +
+                      escapeHTML(customer.note) + "</div>"
+                    : "") +
+                "</div>" +
+              "</div>" +
+              (debt > 0
+                ? '<div class="card-right">' +
+                  '<span class="badge badge-waiting">Долг ' +
+                  money(debt) + "</span></div>"
+                : "") +
+            "</div>" +
+            '<div class="card-actions">' +
+              '<button class="small-button" type="button" ' +
+                'data-action="customer-sale" data-id="' +
+                escapeHTML(customer.id) + '">＋ Продажа</button>' +
+              '<button class="small-button" type="button" ' +
+                'data-action="history" data-id="' +
+                escapeHTML(customer.id) + '">История</button>' +
+              '<button class="small-button" type="button" ' +
+                'data-action="edit-customer" data-id="' +
+                escapeHTML(customer.id) + '">Изменить</button>' +
+              '<button class="small-button danger" type="button" ' +
+                'data-action="delete-customer" data-id="' +
+                escapeHTML(customer.id) + '">Удалить</button>' +
+            "</div>" +
+          "</article>"
+        );
+      }
+
+      function weeklyReport(sales) {
+        var totals = [0, 0, 0, 0, 0];
+        var labels = ["1–7", "8–14", "15–21", "22–28", "29–31"];
+
+        sales.forEach(function (sale) {
+          var day = Number(sale.date.slice(8, 10));
+          var index = Math.min(Math.floor((day - 1) / 7), 4);
+          if (index >= 0 && index < 5) {
+            totals[index] += saleTotal(sale);
+          }
+        });
+
+        var max = Math.max.apply(null, totals.concat([1]));
+
+        return (
+          '<div class="panel">' +
+            totals.map(function (total, index) {
+              return (
+                '<div class="week-row">' +
+                  '<span class="week-label">' + labels[index] + "</span>" +
+                  '<div class="bar-track">' +
+                    '<div class="bar" style="width:' +
+                    ((total / max) * 100) + '%"></div>' +
+                  "</div>" +
+                  '<span class="week-value">' + money(total) + "</span>" +
+                "</div>"
+              );
+            }).join("") +
+          "</div>"
+        );
+      }
+
+      function customerRanking(sales) {
+        var groups = {};
+
+        sales.forEach(function (sale) {
+          if (!sale.customerName) return;
+
+          var key = sale.customerId ||
+            sale.customerName.trim().toLowerCase();
+
+          if (!groups[key]) {
+            groups[key] = {
+              name: sale.customerName,
+              count: 0,
+              total: 0
+            };
+          }
+
+          groups[key].count += 1;
+          groups[key].total += saleTotal(sale);
+        });
+
+        var ranking = Object.keys(groups).map(function (key) {
+          return groups[key];
+        }).sort(function (a, b) {
+          return b.count - a.count || b.total - a.total;
+        }).slice(0, 3);
+
+        if (!ranking.length) {
+          return emptyState(
+            "🌱",
+            "Добавьте продажи с покупателями, чтобы увидеть рейтинг"
+          );
+        }
+
+        return (
+          '<div class="panel">' +
+            ranking.map(function (item, index) {
+              return (
+                '<div class="ranking-row">' +
+                  "<div>" +
+                    "<strong>" + (index + 1) + ". " +
+                    escapeHTML(item.name) + "</strong>" +
+                    '<div class="card-meta">Заказов: ' +
+                    item.count + "</div>" +
+                  "</div>" +
+                  '<div class="ranking-value">' +
+                    money(item.total) +
+                  "</div>" +
+                "</div>"
+              );
+            }).join("") +
+          "</div>"
+        );
+      }
+
+      function renderHome() {
+        var sales = salesForMonth();
+        var expenses = expensesForMonth();
+
+        var unpaid = sortByDate(db.sales.filter(function (sale) {
+          return !sale.paid;
+        }));
+
+        var revenue = sales.reduce(function (sum, sale) {
+          return sum + saleTotal(sale);
+        }, 0);
+
+        var costs = expenses.reduce(function (sum, expense) {
+          return sum + Number(expense.amount);
+        }, 0);
+
+        var received = db.sales.reduce(function (sum, sale) {
+          if (
+            sale.paid &&
+            sale.paidDate &&
+            sale.paidDate.slice(0, 7) === selectedMonth
+          ) {
+            return sum + saleTotal(sale);
+          }
+
+          return sum;
+        }, 0);
+
+        var debt = unpaid.reduce(function (sum, sale) {
+          return sum + saleTotal(sale);
+        }, 0);
+
+        var eggs = sales.reduce(function (sum, sale) {
+          return sum + Number(sale.quantity) *
+            (sale.unit === "dozens" ? 10 : 1);
+        }, 0);
+
+        var customerKeys = {};
+
+        sales.forEach(function (sale) {
+          if (sale.customerName) {
+            var key = sale.customerId ||
+              sale.customerName.trim().toLowerCase();
+
+            customerKeys[key] = true;
+          }
+        });
+
+        var customerCount = Object.keys(customerKeys).length;
+        var recent = sortByDate(sales).slice(0, 3);
+
+        main.innerHTML =
+          pageHeading(
+            "Ваше хозяйство",
+            "Всё по полочкам",
+            "Ваши дела за выбранный месяц",
+            true
+          ) +
+
+          '<section class="hero">' +
+            '<div class="hero-label">Прибыль · ' +
+              escapeHTML(monthText(selectedMonth)) +
+            "</div>" +
+            '<div class="hero-value">' + money(revenue - costs) + "</div>" +
+            '<div class="hero-note">' +
+              "Продажи минус расходы, включая неоплаченные заказы" +
+            "</div>" +
+            '<div class="hero-bottom">' +
+              "<div><small>Выручка от продаж</small><strong>" +
+                money(revenue) +
+              "</strong></div>" +
+              "<div><small>Расходы</small><strong>" +
+                money(costs) +
+              "</strong></div>" +
+            "</div>" +
+          "</section>" +
+
+          '<section class="stats">' +
+            '<div class="stat">' +
+              '<div class="stat-top">Получено денег ' +
+                '<span class="stat-icon">↙️</span></div>' +
+              '<div class="stat-value">' + money(received) + "</div>" +
+              '<div class="stat-note">Оплаты за выбранный месяц</div>' +
+            "</div>" +
+            '<div class="stat">' +
+              '<div class="stat-top">Долги ' +
+                '<span class="stat-icon">◷</span></div>' +
+              '<div class="stat-value">' + money(debt) + "</div>" +
+              '<div class="stat-note">Все неоплаченные заказы</div>' +
+            "</div>" +
+            '<div class="stat">' +
+              '<div class="stat-top">Продано ' +
+                '<span class="stat-icon">🥚</span></div>' +
+              '<div class="stat-value">' + numberText(eggs) + " шт.</div>" +
+              '<div class="stat-note">' +
+                numberText(eggs / 10) + " десятков</div>" +
+            "</div>" +
+            '<div class="stat">' +
+              '<div class="stat-top">Покупатели ' +
+                '<span class="stat-icon">♙</span></div>' +
+              '<div class="stat-value">' + customerCount + "</div>" +
+              '<div class="stat-note">С покупками за месяц</div>' +
+            "</div>" +
+          "</section>" +
+
+          '<div class="section-heading"><h2>Быстро добавить</h2></div>' +
+          '<div class="quick-actions">' +
+            '<button class="button button-primary" type="button" ' +
+              'data-action="add-sale">＋ Продажа</button>' +
+            '<button class="button button-secondary" type="button" ' +
+              'data-action="add-expense">＋ Расход</button>' +
+          "</div>" +
+
+          (unpaid.length
+            ? '<div class="section-heading"><div>' +
+                "<h2>Ожидают оплаты</h2>" +
+                '<div class="section-caption">' +
+                  "Неоплаченные заказы за всё время" +
+                "</div></div></div>" +
+              '<div class="list">' +
+                unpaid.slice(0, 3).map(function (sale) {
+                  return saleCard(sale, true);
+                }).join("") +
+              "</div>"
+            : "") +
+
+          '<div class="section-heading">' +
+            "<h2>Последние продажи</h2>" +
+            '<button class="text-button" type="button" ' +
+              'data-page="sales">Все →</button>' +
+          "</div>" +
+          '<div class="list">' +
+            (recent.length
+              ? recent.map(function (sale) {
+                  return saleCard(sale, false);
+                }).join("")
+              : emptyState("🧺", "Здесь появятся продажи за выбранный месяц")) +
+          "</div>" +
+
+          '<div class="section-heading"><div>' +
+            "<h2>Продажи по неделям</h2>" +
+            '<div class="section-caption">' +
+              "Стоимость заказов по дате продажи" +
+            "</div></div></div>" +
+          weeklyReport(sales) +
+
+          '<div class="section-heading"><div>' +
+            "<h2>Постоянные покупатели</h2>" +
+            '<div class="section-caption">' +
+              "По количеству заказов за месяц" +
+            "</div></div></div>" +
+          customerRanking(sales);
+      }
+
+      function renderSales() {
+        var sales = sortByDate(salesForMonth());
+
+        var total = sales.reduce(function (sum, sale) {
+          return sum + saleTotal(sale);
+        }, 0);
+
+        main.innerHTML =
+          pageHeading(
+            "История заказов",
+            "Продажи",
+            sales.length + " заказов · " + money(total),
+            true
+          ) +
+          '<button class="button button-primary button-full" ' +
+            'type="button" data-action="add-sale">' +
+            "＋ Добавить продажу</button>" +
+          '<div class="section-heading"><h2>За выбранный месяц</h2></div>' +
+          '<div class="list">' +
+            (sales.length
+              ? sales.map(function (sale) {
+                  return saleCard(sale, true);
+                }).join("")
+              : emptyState("🧺", "В этом месяце продаж пока нет")) +
+          "</div>";
+      }
+
+      function renderExpenses() {
+        var expenses = sortByDate(expensesForMonth());
+
+        var total = expenses.reduce(function (sum, expense) {
+          return sum + Number(expense.amount);
+        }, 0);
+
+        main.innerHTML =
+          pageHeading(
+            "Всё под контролем",
+            "Расходы",
+            "За месяц: " + money(total),
+            true
+          ) +
+          '<button class="button button-primary button-full" ' +
+            'type="button" data-action="add-expense">' +
+            "＋ Добавить расход</button>" +
+          '<div class="section-heading"><h2>Записи за месяц</h2></div>' +
+          '<div class="list">' +
+            (expenses.length
+              ? expenses.map(expenseCard).join("")
+              : emptyState("🌿", "Расходов за этот месяц пока нет")) +
+          "</div>";
+      }
+
+      function renderCustomers() {
+        var customers = db.customers.slice().sort(function (a, b) {
+          return a.name.localeCompare(b.name, "ru");
+        });
+
+        main.innerHTML =
+          pageHeading(
+            "Ваши покупатели",
+            "Клиенты",
+            "Всего: " + customers.length,
+            false
+          ) +
+          '<button class="button button-primary button-full" ' +
+            'type="button" data-action="add-customer">' +
+            "＋ Добавить клиента</button>" +
+          '<div class="section-heading"><h2>Мои клиенты</h2></div>' +
+          '<div class="list">' +
+            (customers.length
+              ? customers.map(customerCard).join("")
+              : emptyState("👋", "Добавьте первого покупателя")) +
+          "</div>";
+      }
+
+      function render() {
+        document.querySelectorAll(".nav-button").forEach(function (button) {
+          button.classList.toggle(
+            "active",
+            button.dataset.page === currentPage
+          );
+        });
+
+        if (currentPage === "home") renderHome();
+        if (currentPage === "sales") renderSales();
+        if (currentPage === "expenses") renderExpenses();
+        if (currentPage === "customers") renderCustomers();
+      }
+
+      function showModal(title, content) {
+        modal.innerHTML =
+          '<div class="backdrop" data-action="close"></div>' +
+          '<section class="modal" role="dialog" aria-modal="true" ' +
+            'aria-label="' + escapeHTML(title) + '">' +
+            '<div class="modal-header">' +
+              "<h2>" + escapeHTML(title) + "</h2>" +
+              '<button class="close-button" type="button" ' +
+                'data-action="close" aria-label="Закрыть">×</button>' +
+            "</div>" +
+            content +
+          "</section>";
+      }
+
+      function closeModal() {
+        modal.innerHTML = "";
+      }
+
+      function errorBox() {
+        return '<div id="form-error" class="form-error" role="alert" hidden></div>';
+      }
+
+      function saleForm(sale, preselectedCustomerId) {
+        sale = sale || {};
+
+        var selectedCustomerId =
+          preselectedCustomerId || sale.customerId || "";
+
+        var customers = db.customers.slice().sort(function (a, b) {
+          return a.name.localeCompare(b.name, "ru");
+        });
+
+        var options = customers.map(function (customer) {
+          return (
+            '<option value="' + escapeHTML(customer.id) + '"' +
+              (customer.id === selectedCustomerId ? " selected" : "") +
+            ">" + escapeHTML(customer.name) + "</option>"
+          );
+        }).join("");
+
+        showModal(
+          sale.id ? "Изменить продажу" : "Новая продажа",
+
+          '<form id="sale-form">' +
+            '<input type="hidden" name="id" value="' +
+              escapeHTML(sale.id || "") + '">' +
+
+            '<div class="form-grid">' +
+              '<div class="field wide">' +
+                '<label for="sale-customer">Клиент</label>' +
+                '<select id="sale-customer" name="customerId">' +
+                  '<option value="">Без клиента</option>' +
+                  options +
+                "</select>" +
+              "</div>" +
+
+              '<div class="field wide">' +
+                '<label for="new-customer">Или имя нового клиента</label>' +
+                '<input id="new-customer" name="newCustomer" ' +
+                  'placeholder="Например, Анна">' +
+              "</div>" +
+
+              '<div class="field">' +
+                '<label for="quantity">Количество</label>' +
+                '<input id="quantity" name="quantity" type="number" ' +
+                  'min="0.01" step="0.01" required placeholder="3" ' +
+                  'value="' +
+                  escapeHTML(sale.quantity == null ? "" : sale.quantity) +
+                  '">' +
+              "</div>" +
+
+              '<div class="field">' +
+                '<label for="unit">Единица</label>' +
+                '<select id="unit" name="unit">' +
+                  '<option value="dozens"' +
+                    (sale.unit !== "eggs" ? " selected" : "") +
+                    ">Десятки</option>" +
+                  '<option value="eggs"' +
+                    (sale.unit === "eggs" ? " selected" : "") +
+                    ">Яйца, шт.</option>" +
+                "</select>" +
+              "</div>" +
+
+              '<div class="field">' +
+                '<label for="price">Цена за единицу, ₽</label>' +
+                '<input id="price" name="price" type="number" min="0" ' +
+                  'step="0.01" required placeholder="200" value="' +
+                  escapeHTML(sale.price == null ? "" : sale.price) + '">' +
+              "</div>" +
+
+              '<div class="field">' +
+                '<label for="delivery">Доставка клиенту, ₽</label>' +
+                '<input id="delivery" name="delivery" type="number" ' +
+                  'min="0" step="0.01" value="' +
+                  escapeHTML(sale.delivery == null ? 0 : sale.delivery) +
+                  '">' +
+              "</div>" +
+
+              '<div class="field wide">' +
+                '<label for="sale-date">Дата продажи</label>' +
+                '<input id="sale-date" name="date" type="date" required ' +
+                  'value="' + escapeHTML(sale.date || today()) + '">' +
+              "</div>" +
+
+              '<div class="field wide">' +
+                '<label for="sale-note">Комментарий</label>' +
+                '<textarea id="sale-note" name="note" ' +
+                  'placeholder="Необязательно">' +
+                  escapeHTML(sale.note || "") +
+                "</textarea>" +
+              "</div>" +
+            "</div>" +
+
+            '<label class="check-row">' +
+              '<input id="paid" name="paid" type="checkbox"' +
+                (sale.paid ? " checked" : "") + ">" +
+              "Оплата получена" +
+            "</label>" +
+
+            '<div class="field" id="paid-date-field"' +
+              (sale.paid ? "" : " hidden") + ">" +
+              '<label for="paid-date">Дата получения оплаты</label>' +
+              '<input id="paid-date" name="paidDate" type="date" value="' +
+                escapeHTML(sale.paidDate || today()) + '">' +
+            "</div>" +
+
+            '<p class="help">' +
+              "Цена указывается за выбранную единицу. " +
+              "Доставка добавляется к сумме заказа." +
+            "</p>" +
+
+            errorBox() +
+
+            '<button class="button button-primary button-full" ' +
+              'type="submit">Сохранить продажу</button>' +
+          "</form>"
+        );
+      }
+      function expenseForm(expense) {
+        expense = expense || {};
+
+        var categories = [
+          "Корм",
+          "Упаковка",
+          "Доставка",
+          "Лекарства",
+          "Прочее"
+        ];
+
+        showModal(
+          expense.id ? "Изменить расход" : "Новый расход",
+
+          '<form id="expense-form">' +
+            '<input type="hidden" name="id" value="' +
+              escapeHTML(expense.id || "") + '">' +
+
+            '<div class="form-grid">' +
+              '<div class="field">' +
+                '<label for="category">Категория</label>' +
+                '<select id="category" name="category">' +
+                  categories.map(function (category) {
+                    return "<option" +
+                      (expense.category === category ? " selected" : "") +
+                      ">" + escapeHTML(category) + "</option>";
+                  }).join("") +
+                "</select>" +
+              "</div>" +
+
+              '<div class="field">' +
+                '<label for="amount">Сумма, ₽</label>' +
+                '<input id="amount" name="amount" type="number" ' +
+                  'min="0.01" step="0.01" required placeholder="500" ' +
+                  'value="' +
+                  escapeHTML(expense.amount == null ? "" : expense.amount) +
+                  '">' +
+              "</div>" +
+
+              '<div class="field wide">' +
+                '<label for="expense-date">Дата</label>' +
+                '<input id="expense-date" name="date" type="date" required ' +
+                  'value="' + escapeHTML(expense.date || today()) + '">' +
+              "</div>" +
+
+              '<div class="field wide">' +
+                '<label for="expense-note">Комментарий</label>' +
+                '<textarea id="expense-note" name="note" ' +
+                  'placeholder="Необязательно">' +
+                  escapeHTML(expense.note || "") +
+                "</textarea>" +
+              "</div>" +
+            "</div>" +
+
+            errorBox() +
+
+            '<button class="button button-primary button-full" ' +
+              'type="submit">Сохранить расход</button>' +
+          "</form>"
+        );
+      }
+
+      function customerForm(customer) {
+        customer = customer || {};
+
+        showModal(
+          customer.id ? "Изменить клиента" : "Новый клиент",
+
+          '<form id="customer-form">' +
+            '<input type="hidden" name="id" value="' +
+              escapeHTML(customer.id || "") + '">' +
+
+            '<div class="field">' +
+              '<label for="customer-name">Имя</label>' +
+              '<input id="customer-name" name="name" required ' +
+                'placeholder="Например, Анна" value="' +
+                escapeHTML(customer.name || "") + '">' +
+            "</div>" +
+
+            '<div class="field">' +
+              '<label for="customer-phone">Телефон</label>' +
+              '<input id="customer-phone" name="phone" type="tel" ' +
+                'placeholder="+7 ..." value="' +
+                escapeHTML(customer.phone || "") + '">' +
+            "</div>" +
+
+            '<div class="field">' +
+              '<label for="customer-note">Заметка</label>' +
+              '<textarea id="customer-note" name="note" ' +
+                'placeholder="Например, берёт 2 десятка по пятницам">' +
+                escapeHTML(customer.note || "") +
+              "</textarea>" +
+            "</div>" +
+
+            errorBox() +
+
+            '<button class="button button-primary button-full" ' +
+              'type="submit">Сохранить клиента</button>' +
+          "</form>"
+        );
+      }
+
+      function paymentForm(sale) {
+        showModal(
+          "Получена оплата",
+
+          '<form id="payment-form">' +
+            '<input type="hidden" name="id" value="' +
+              escapeHTML(sale.id) + '">' +
+
+            '<p class="help">' +
+              escapeHTML(sale.customerName || "Продажа") +
+              " · " + money(saleTotal(sale)) +
+            "</p>" +
+
+            '<div class="field">' +
+              '<label for="payment-date">Дата получения денег</label>' +
+              '<input id="payment-date" name="paidDate" type="date" ' +
+                'required value="' + today() + '">' +
+            "</div>" +
+
+            errorBox() +
+
+            '<button class="button button-primary button-full" ' +
+              'type="submit">Подтвердить оплату</button>' +
+          "</form>"
+        );
+      }
+
+      function backupForm() {
+        showModal(
+          "Резервная копия",
+
+          '<p class="help">' +
+            "Данные хранятся только в этом браузере. " +
+            "Скачивайте копию перед очисткой браузера или переносом " +
+            "на другое устройство." +
+          "</p>" +
+
+          '<div class="list">' +
+            '<button class="button button-primary button-full" ' +
+              'type="button" data-action="export">Скачать копию</button>' +
+            '<button class="button button-secondary button-full" ' +
+              'type="button" data-action="import">' +
+              "Восстановить из копии</button>" +
+            '<input id="import-file" type="file" ' +
+              'accept=".json,application/json" hidden>' +
+          "</div>" +
+
+          '<p class="help" style="margin-top:14px">' +
+            "Восстановление заменит текущие данные. " +
+            "Файл содержит личные данные клиентов — храните его " +
+            "в безопасном месте." +
+          "</p>"
+        );
+      }
+
+      function customerHistory(customer) {
+        var sales = sortByDate(db.sales.filter(function (sale) {
+          return sale.customerId === customer.id;
+        }));
+
+        showModal(
+          "История · " + customer.name,
+
+          '<div class="list">' +
+            (sales.length
+              ? sales.map(function (sale) {
+                  return saleCard(sale, true);
+                }).join("")
+              : emptyState("🧺", "У этого клиента пока нет заказов")) +
+          "</div>"
+        );
+      }
+
+      function findById(items, id) {
+        return items.find(function (item) {
+          return item.id === id;
+        });
+      }
+
+      function deleteItem(type, id) {
+        var next = cloneDB(db);
+
+        next[type] = next[type].filter(function (item) {
+          return item.id !== id;
+        });
+
+        var result = commit(next);
+
+        if (!result.ok) {
+          alert(result.message);
+          return;
+        }
+
+        closeModal();
+        render();
+        notify("Запись удалена");
+      }
+
+      document.addEventListener("click", function (event) {
+        var pageButton = event.target.closest("[data-page]");
+
+        if (pageButton) {
+          currentPage = pageButton.dataset.page;
+          closeModal();
+          render();
+          window.scrollTo(0, 0);
+          return;
+        }
+
+        var button = event.target.closest("[data-action]");
+
+        if (!button) return;
+
+        var action = button.dataset.action;
+        var id = button.dataset.id;
+        var item;
+
+        if (action === "close") closeModal();
+        if (action === "backup") backupForm();
+        if (action === "add-sale") saleForm();
+        if (action === "add-expense") expenseForm();
+        if (action === "add-customer") customerForm();
+
+        if (action === "edit-sale") {
+          item = findById(db.sales, id);
+          if (item) saleForm(item);
+        }
+
+        if (action === "edit-expense") {
+          item = findById(db.expenses, id);
+          if (item) expenseForm(item);
+        }
+
+        if (action === "edit-customer") {
+          item = findById(db.customers, id);
+          if (item) customerForm(item);
+        }
+
+        if (action === "customer-sale") {
+          saleForm({}, id);
+        }
+
+        if (action === "history") {
+          item = findById(db.customers, id);
+          if (item) customerHistory(item);
+        }
+
+        if (action === "pay") {
+          item = findById(db.sales, id);
+          if (item) paymentForm(item);
+        }
+
+        if (
+          action === "delete-sale" &&
+          confirm("Удалить эту продажу?")
+        ) {
+          deleteItem("sales", id);
+        }
+
+        if (
+          action === "delete-expense" &&
+          confirm("Удалить этот расход?")
+        ) {
+          deleteItem("expenses", id);
+        }
+
+        if (
+          action === "delete-customer" &&
+          confirm("Удалить клиента? Его продажи останутся в отчётах.")
+        ) {
+          deleteItem("customers", id);
+        }
+
+        if (action === "export") {
+          if (loadError) {
+            alert(
+              "Не удалось прочитать данные. Экспорт пустой копии " +
+              "может не содержать ваши прежние записи."
+            );
+            return;
+          }
+
+          var blob = new Blob(
+            [JSON.stringify(db, null, 2)],
+            { type: "application/json" }
+          );
+
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+
+          link.href = url;
+          link.download = "eggs-backup-" + today() + ".json";
+
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
+
+          notify("Копия подготовлена к скачиванию");
+        }
+
+        if (action === "import") {
+          document.getElementById("import-file").click();
+        }
+      });
+
+      document.addEventListener("change", function (event) {
+        if (event.target.id === "month") {
+          selectedMonth = event.target.value || today().slice(0, 7);
+          render();
+        }
+
+        if (event.target.id === "paid") {
+          document.getElementById("paid-date-field").hidden =
+            !event.target.checked;
+        }
+
+        if (event.target.id === "import-file") {
+          var file = event.target.files[0];
+
+          if (!file) return;
+
+          var reader = new FileReader();
+
+          reader.onload = function () {
+            try {
+              var imported = JSON.parse(reader.result);
+
+              if (!validDB(imported)) {
+                throw new Error("Неверный формат");
+              }
+
+              if (!confirm(
+                "Заменить текущие данные данными из резервной копии?"
+              )) {
+                return;
+              }
+
+              /*
+                Восстановление явно разрешено даже при ошибке чтения:
+                пользователь подтвердил замену данных копией.
+              */
+              localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(imported)
+              );
+
+              db = imported;
+              loadError = "";
+
+              closeModal();
+              render();
+              notify("Данные восстановлены");
+            } catch (error) {
+              alert(
+                "Не удалось восстановить копию. Проверьте файл " +
+                "и разрешение браузера на сохранение данных."
+              );
+            }
+          };
+
+          reader.onerror = function () {
+            alert("Не удалось прочитать файл.");
+          };
+
+          reader.readAsText(file);
+          event.target.value = "";
+        }
+      });
+
+      document.addEventListener("submit", function (event) {
+        var form = event.target;
+
+        if (
+          form.id !== "sale-form" &&
+          form.id !== "expense-form" &&
+          form.id !== "customer-form" &&
+          form.id !== "payment-form"
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+
+        try {
+          var data = new FormData(form);
+          var next = cloneDB(db);
+          var id = String(data.get("id") || "");
+          var result;
+          var message = "";
+
+          if (form.id === "sale-form") {
+            var newName = String(data.get("newCustomer") || "").trim();
+            var customerId = String(data.get("customerId") || "");
+
+            var customer = findById(next.customers, customerId);
+
+            if (newName) {
+              customer = next.customers.find(function (item) {
+                return item.name.toLowerCase() === newName.toLowerCase();
+              });
+
+              if (!customer) {
+                customer = {
+                  id: makeId(),
+                  name: newName,
+                  phone: "",
+                  note: ""
+                };
+
+                next.customers.push(customer);
+              }
+            }
+
+            var paid = form.elements.paid.checked;
+            var paidDate = paid
+              ? String(data.get("paidDate") || "")
+              : "";
+
+            if (paid && !paidDate) {
+              showFormError("Укажите дату получения оплаты.");
+              return;
+            }
+
+            var oldSale = findById(next.sales, id);
+
+            var sale = {
+              id: id || makeId(),
+              customerId: customer ? customer.id : "",
+              customerName: customer
+                ? customer.name
+                : (
+                    oldSale && oldSale.customerId &&
+                    !findById(next.customers, oldSale.customerId)
+                      ? oldSale.customerName
+                      : ""
+                  ),
+              quantity: Number(data.get("quantity")),
+              unit: String(data.get("unit")),
+              price: Number(data.get("price")),
+              delivery: Number(data.get("delivery")) || 0,
+              date: String(data.get("date")),
+              paid: paid,
+              paidDate: paidDate,
+              note: String(data.get("note") || "").trim()
+            };
+
+            if (
+              !Number.isFinite(sale.quantity) ||
+              sale.quantity <= 0 ||
+              !Number.isFinite(sale.price) ||
+              sale.price < 0 ||
+              !Number.isFinite(sale.delivery) ||
+              sale.delivery < 0 ||
+              !sale.date
+            ) {
+              showFormError(
+                "Проверьте количество, цену, доставку и дату продажи."
+              );
+              return;
+            }
+
+            if (id) {
+              next.sales = next.sales.map(function (item) {
+                return item.id === id ? sale : item;
+              });
+            } else {
+              next.sales.push(sale);
+            }
+
+            result = commit(next);
+
+            if (!result.ok) {
+              showFormError(result.message);
+              return;
+            }
+
+            /*
+              Показываем месяц сохранённой продажи, чтобы запись
+              была видна сразу, даже если выбрана другая дата.
+            */
+            selectedMonth = sale.date.slice(0, 7);
+            currentPage = "sales";
+            message = "Продажа сохранена";
+          }
+
+          if (form.id === "expense-form") {
+            var expense = {
+              id: id || makeId(),
+              category: String(data.get("category")),
+              amount: Number(data.get("amount")),
+              date: String(data.get("date")),
+              note: String(data.get("note") || "").trim()
+            };
+
+            if (
+              !Number.isFinite(expense.amount) ||
+              expense.amount <= 0 ||
+              !expense.date
+            ) {
+              showFormError("Проверьте сумму и дату расхода.");
+              return;
+            }
+
+            if (id) {
+              next.expenses = next.expenses.map(function (item) {
+                return item.id === id ? expense : item;
+              });
+            } else {
+              next.expenses.push(expense);
+            }
+
+            result = commit(next);
+
+            if (!result.ok) {
+              showFormError(result.message);
+              return;
+            }
+
+            selectedMonth = expense.date.slice(0, 7);
+            currentPage = "expenses";
+            message = "Расход сохранён";
+          }
+
+          if (form.id === "customer-form") {
+            var name = String(data.get("name") || "").trim();
+
+            if (!name) {
+              showFormError("Укажите имя клиента.");
+              return;
+            }
+
+            var customerRecord = {
+              id: id || makeId(),
+              name: name,
+              phone: String(data.get("phone") || "").trim(),
+              note: String(data.get("note") || "").trim()
+            };
+
+            if (id) {
+              next.customers = next.customers.map(function (item) {
+                return item.id === id ? customerRecord : item;
+              });
+
+              next.sales = next.sales.map(function (item) {
+                if (item.customerId === id) {
+                  item.customerName = name;
+                }
+
+                return item;
+              });
+            } else {
+              next.customers.push(customerRecord);
+            }
+
+            result = commit(next);
+
+            if (!result.ok) {
+              showFormError(result.message);
+              return;
+            }
+
+            currentPage = "customers";
+            message = "Клиент сохранён";
+          }
+
+          if (form.id === "payment-form") {
+            var paymentSale = findById(next.sales, id);
+
+            if (!paymentSale) {
+              showFormError("Продажа не найдена.");
+              return;
+            }
+
+            paymentSale.paid = true;
+            paymentSale.paidDate = String(data.get("paidDate") || "");
+
+            if (!paymentSale.paidDate) {
+              showFormError("Укажите дату получения оплаты.");
+              return;
+            }
+
+            result = commit(next);
+
+            if (!result.ok) {
+              showFormError(result.message);
+              return;
+            }
+
+            message = "Оплата отмечена";
+          }
+
+          closeModal();
+          render();
+          notify(message);
+        } catch (error) {
+          console.error(error);
+
+          showFormError(
+            "Не удалось обработать запись. " +
+            "Проверьте введённые данные и попробуйте ещё раз."
+          );
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modal.innerHTML) {
+          closeModal();
+        }
+      });
+
+      render();
+
+      if (loadError) {
+        setTimeout(function () {
+          alert(loadError);
+        }, 100);
+      }
+    })();
+  </script>
 </body>
 </html>
